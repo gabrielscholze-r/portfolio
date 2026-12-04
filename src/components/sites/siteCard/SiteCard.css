@@ -180,7 +180,8 @@
 
 @media (max-width: 900px) {
     .site-card {
-        grid-template-columns: 1fr;
+        /* minmax(0, ...): a long domain in the address bar can't widen the column past the screen */
+        grid-template-columns: minmax(0, 1fr);
         gap: 1.25rem;
         padding: 1rem;
     }

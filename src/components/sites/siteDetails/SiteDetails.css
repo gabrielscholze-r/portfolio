@@ -3,6 +3,16 @@
     height: min(88vh, 680px);
 }
 
+/* a long domain stays on one line and ends in "…" instead of wrapping the tab */
+.sd-window .pd-tabs { min-width: 0; }
+.sd-window .pd-tab-active { min-width: 0; }
+.sd-tab-domain { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* "live" never breaks; the niche on the right wraps instead */
+.sd-window .pd-statusbar { gap: 0.75rem; }
+.sd-window .pd-status-item:first-child { flex-shrink: 0; white-space: nowrap; }
+.sd-window .pd-status-item:last-child { text-align: right; }
+
 .sd-url { text-decoration: none; }
 .sd-url:hover { text-decoration: underline; color: var(--green); }
 
