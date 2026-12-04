@@ -61,7 +61,7 @@ const strings = {
 
     "sites.live": "live",
     "sites.intro":
-      "Websites I designed and built for real clients: from the first sketch to the deploy on their own domain.",
+      "A few websites I've made for people and small businesses. Each one was planned together with the person who'd use it, around how they actually work.",
     "sites.openCase": "Open case study",
     "sites.visit": "visit site",
     "sites.caseStudy": "case study",
@@ -142,7 +142,7 @@ const strings = {
 
     "sites.live": "no ar",
     "sites.intro":
-      "Sites que eu desenhei e desenvolvi para clientes reais: do primeiro rascunho ao deploy no domínio deles.",
+      "Alguns sites que eu fiz para pessoas e pequenos negócios. Cada um foi pensado junto com quem ia usar, do jeito que faz sentido para o trabalho delas.",
     "sites.openCase": "Abrir estudo de caso",
     "sites.visit": "visitar site",
     "sites.caseStudy": "estudo de caso",
