@@ -1,5 +1,51 @@
 [
   {
+    "date": "2026-12-03",
+    "title": "Lumen: Photo Selection and Delivery",
+    "isPortfolioChange": false,
+    "tags": [
+      "Personal Projects"
+    ],
+    "description": "A platform where photographers upload a shoot and their clients pick favorites and download photos from their phone",
+    "paragraphs": [
+      "Hello! Another project just went live: Lumen. After a photoshoot, the client has to choose which photos get edited, and after an event they need an easy way to download everything. With Lumen the photographer uploads the photos, sends a link with a PIN, and the client does the rest from their phone.",
+      "It works in two modes. In a photoshoot, the client sees watermarked previews, marks their favorites and sends the selection, and the edited photos come back to the same link. In an event, like a birthday or a wedding, the final photos are delivered right away and the client can download one or all of them in a ZIP that is built inside the browser.",
+      "It's built with Next.js 16, Supabase and Cloudflare R2, and runs on Vercel. The watermark is applied in the browser before the upload, the originals stay in a private bucket behind temporary links, and the login and the PIN have attempt limits counted in the database. In a live test I fired 30 PIN attempts at the same time and only 5 got through. Its first user is my mom, a photographer, and next up are folders inside galleries and a sales page so other photographers can sign up. You can see it in the sites section!"
+    ],
+    "pt": {
+      "title": "Lumen: seleção e entrega de fotos",
+      "description": "Uma plataforma onde a fotógrafa sobe o ensaio e o cliente escolhe as favoritas e baixa as fotos pelo celular",
+      "paragraphs": [
+        "Olá! Mais um projeto acabou de ir ao ar: o Lumen. Depois de um ensaio, o cliente precisa escolher quais fotos vão ser editadas, e depois de um evento ele precisa de um jeito fácil de baixar tudo. Com o Lumen a fotógrafa sobe as fotos, manda um link com um PIN e o cliente faz o resto pelo celular.",
+        "Ele funciona de dois jeitos. Num ensaio, o cliente vê as prévias com marca d'água, marca as favoritas e envia a seleção, e as fotos editadas voltam no mesmo link. Num evento, como um aniversário ou um casamento, as fotos finais já são entregues e o cliente baixa uma ou todas num ZIP montado dentro do navegador.",
+        "Ele é feito com Next.js 16, Supabase e Cloudflare R2, e roda na Vercel. A marca d'água é aplicada no navegador antes do envio, os originais ficam num bucket privado com links temporários, e o login e o PIN têm limite de tentativas contado no banco. Num teste ao vivo disparei 30 tentativas de PIN ao mesmo tempo e só 5 passaram. A primeira usuária é a minha mãe, que é fotógrafa, e os próximos passos são pastas dentro das galerias e uma página de vendas para outras fotógrafas assinarem. Dá para ver na seção de sites!"
+      ]
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Photography Website: asfotosdapati.com",
+    "isPortfolioChange": false,
+    "tags": [
+      "Personal Projects"
+    ],
+    "description": "A portfolio website for a photographer from Curitiba is now live",
+    "paragraphs": [
+      "Hello! A new website is live: asfotosdapati.com, the portfolio of Pati Scholze, a family and events photographer from Curitiba (and also my mom!). It shows her work by category, opens with full-screen photos, and has her story, her Google reviews and a WhatsApp button to ask for a quote.",
+      "The most fun part was the photos. They come straight from the camera, so I wrote a script with sharp that turns each one into AVIF and WebP in three sizes, with a blurred placeholder while it loads. The gallery only downloads the photos you are about to see, which took a visit on a phone from 2.5 MB to 1 MB.",
+      "It runs on my own server behind Caddy, with HTTPS and security headers, and a GitHub Actions workflow deploys it over Tailscale with one click. You can see it in the sites section!"
+    ],
+    "pt": {
+      "title": "Site de fotografia: asfotosdapati.com",
+      "description": "Está no ar o site de portfólio de uma fotógrafa de Curitiba",
+      "paragraphs": [
+        "Olá! Um site novo está no ar: asfotosdapati.com, o portfólio da Pati Scholze, fotógrafa de família e eventos de Curitiba (e também minha mãe!). Ele mostra os trabalhos dela por categoria, abre com fotos em tela cheia e tem a história dela, as avaliações do Google e um botão de WhatsApp para pedir orçamento.",
+        "A parte mais divertida foram as fotos. Elas vêm direto da câmera, então escrevi um script com sharp que transforma cada uma em AVIF e WebP em três tamanhos, com uma prévia borrada enquanto carrega. A galeria só baixa as fotos que você está prestes a ver, o que levou uma visita pelo celular de 2,5 MB para 1 MB.",
+        "Ele roda no meu próprio servidor com Caddy, HTTPS e cabeçalhos de segurança, e um workflow do GitHub Actions faz o deploy pela Tailscale com um clique. Dá para ver na seção de sites!"
+      ]
+    }
+  },
+  {
     "date": "2026-10-24",
     "title": "New Section: Sites",
     "isPortfolioChange": true,
