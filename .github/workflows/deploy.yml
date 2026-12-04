@@ -1,53 +1,81 @@
+# Deploy a cada push na master, ou manual: aba Actions → "gabrielscholze deploy" → "Run workflow".
+# Gera o build e manda dist/ para o droplet por SSH (rsync), sem apagar arquivos antigos de assets/:
+# quem está com o site aberto ainda pede partes da versão anterior.
+#
+# O firewall da DigitalOcean só libera a porta 22 para casa, então a máquina do GitHub entra na rede
+# Tailscale durante o deploy (como tag:ci, que some sozinha no fim) e fala com o droplet pelo IP da
+# tailnet, como o usuário "deploy" (sem root).
+#
+# Secrets do repositório (Settings → Secrets and variables → Actions):
+#   DEPLOY_SSH_KEY      chave privada do usuário "deploy" no droplet
+#   DEPLOY_KNOWN_HOSTS  saída de: ssh-keyscan -t ed25519 159.223.111.9
+#   TS_OAUTH_CLIENT_ID  credencial OAuth do Tailscale (Auth Keys: write, tag:ci)
+#   TS_OAUTH_SECRET     segredo dessa credencial
+
 name: gabrielscholze deploy
 
 on:
   push:
     branches:
       - master
+  workflow_dispatch:
+
+# Dois deploys ao mesmo tempo misturariam arquivos: o segundo espera o primeiro.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  HOST: 100.100.213.94 # scholze-portifolio na tailnet
+  USER: deploy
+  DEST: /var/www/react.gabrielscholze.tech/portfolio/dist/
+  # O known_hosts guarda a chave pelo IP público; o alias faz o ssh conferir a mesma chave pela tailnet.
+  RSYNC_RSH: ssh -o HostKeyAlias=159.223.111.9 -o ConnectTimeout=20
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 15
     steps:
       - name: Checkout código
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
 
       - name: Instalar Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v5
         with:
-          node-version: '18'
+          node-version: 24
+          cache: npm
 
       - name: Instalar dependências e buildar
         run: |
-          npm install
+          npm ci
           npm run build
+
+      - name: Entrar na rede Tailscale
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
 
       - name: Configurar SSH
         run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_deploy
-          chmod 600 ~/.ssh/id_deploy
-          ssh-keyscan -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
 
+      # Primeiro tudo menos o index.html; ele vai por último para nunca apontar para arquivo que
+      # ainda não chegou.
       - name: Enviar dist/ para o servidor
         run: |
-          rsync -avz --delete -e "ssh -i ~/.ssh/id_deploy" \
-            dist/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/react.gabrielscholze.tech/portfolio/dist/
+          rsync -rltz --chmod=D755,F644 --exclude index.html dist/ "$USER@$HOST:$DEST"
+          rsync -rltz --chmod=D755,F644 dist/index.html "$USER@$HOST:$DEST"
 
-      - name: Rodar Caddy reload se necessário
+      - name: Conferir o site
         run: |
-          ssh -i ~/.ssh/id_deploy ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
-            CADDY_HASH_BEFORE=$(md5sum /etc/caddy/Caddyfile | awk '{print $1}')
-            
-            # Se precisar fazer algo extra no servidor antes do reload, insira aqui
-            
-            CADDY_HASH_AFTER=$(md5sum /etc/caddy/Caddyfile | awk '{print $1}')
-            
-            if [ "$CADDY_HASH_BEFORE" != "$CADDY_HASH_AFTER" ]; then
-              echo "Reloading Caddy..."
-              sudo caddy reload -c /etc/caddy/Caddyfile
-            else
-              echo "Caddy reload not needed."
-            fi
-          EOF
+          curl -sSf -o /dev/null https://gabrielscholze.tech/
+          echo "No ar: https://gabrielscholze.tech"
