@@ -67,7 +67,7 @@ export default function SiteDetails({ data, domain, modal, onClose }) {
                     <div className="pd-tabs">
                         <span className="pd-tab-active">
                             <i className="bi bi-globe2" />
-                            {domain}
+                            <span className="sd-tab-domain">{domain}</span>
                         </span>
                     </div>
                     <span className="pd-close-x" onClick={onClose}>✕</span>
