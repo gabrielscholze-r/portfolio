@@ -17,9 +17,6 @@ export default function Sites() {
           <h1 className="sites-title">sites/</h1>
           <span className="sites-count">{data.length} {t("sites.live")}</span>
         </div>
-        <p className="sites-subtitle">
-          <span className="dollar">$</span> curl -s --head https://*.client | grep "200 OK"
-        </p>
         <p className="sites-intro">{t("sites.intro")}</p>
       </div>
       <div className="siteList">

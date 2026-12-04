@@ -75,9 +75,12 @@ const strings = {
     "sites.oldAlt": "old website",
     "sites.newAlt": "new website",
     "sites.compareLabel": "Drag to compare the old and the new website",
-    "sites.compareHint": "// drag to compare the old site with the new one",
+    "sites.compareHint": "Drag to compare the old site with the new one",
     "sites.screen": "Show screen",
     "sites.visitDomain": "visit",
+    "sites.story": "The story",
+    "sites.built": "What I built",
+    "sites.stack": "Technologies",
   },
   pt: {
     "nav.home": "início",
@@ -153,9 +156,12 @@ const strings = {
     "sites.oldAlt": "site antigo",
     "sites.newAlt": "site novo",
     "sites.compareLabel": "Arraste para comparar o site antigo com o novo",
-    "sites.compareHint": "// arraste para comparar o site antigo com o novo",
+    "sites.compareHint": "Arraste para comparar o site antigo com o novo",
     "sites.screen": "Mostrar tela",
     "sites.visitDomain": "visitar",
+    "sites.story": "A história",
+    "sites.built": "O que eu fiz",
+    "sites.stack": "Tecnologias",
   },
 };
 
