@@ -46,9 +46,12 @@ export default function SiteDetails({ data, domain, modal, onClose }) {
         return () => window.removeEventListener('keydown', onKey)
     }, [modal, lightbox, onClose])
 
+    // the story reads better in short paragraphs: up to 3 sentences each
     const sentences = data.advancedDescription
         .split(/\. (?=\p{Lu})/u)
         .map((s, i, arr) => (i < arr.length - 1 ? s + '.' : s))
+    const paragraphs = []
+    for (let i = 0; i < sentences.length; i += 3) paragraphs.push(sentences.slice(i, i + 3).join(' '))
 
     return (
         <>
@@ -75,73 +78,31 @@ export default function SiteDetails({ data, domain, modal, onClose }) {
 
                 <div className="pd-body">
 
-                    <div className="pd-code-panel">
-                        <div className="pd-line">
-                            <span className="pd-kw">const</span>
-                            {' '}
-                            <span className="pd-var">site</span>
-                            {' '}
-                            <span className="pd-op">=</span>
-                            {' {'}
-                        </div>
+                    <div className="pd-code-panel sd-content">
+                        <span className="sd-niche">{data.niche} · {data.year}</span>
+                        <h2 className="sd-title">{data.title}</h2>
+                        <a href={data.url} target="_blank" rel="noreferrer" className="sd-url">
+                            <i className="bi bi-box-arrow-up-right" /> {domain}
+                        </a>
 
-                        <div className="pd-line pd-i1">
-                            <span className="pd-prop">client</span>
-                            <span className="pd-op">: </span>
-                            <span className="pd-str">"{data.title}"</span>
-                            <span className="pd-op">,</span>
-                        </div>
+                        <section className="sd-section">
+                            <h3 className="sd-label sd-label--story">{t("sites.story")}</h3>
+                            {paragraphs.map((p, i) => <p key={i} className="sd-text">{p}</p>)}
+                        </section>
 
-                        <div className="pd-line pd-i1">
-                            <span className="pd-prop">url</span>
-                            <span className="pd-op">: </span>
-                            <a href={data.url} target="_blank" rel="noreferrer" className="pd-str sd-url">"{data.url}"</a>
-                            <span className="pd-op">,</span>
-                        </div>
+                        <section className="sd-section">
+                            <h3 className="sd-label sd-label--built">{t("sites.built")}</h3>
+                            <ul className="sd-list">
+                                {data.highlights.map((h, i) => <li key={i}>{h}</li>)}
+                            </ul>
+                        </section>
 
-                        <div className="pd-line pd-i1">
-                            <span className="pd-prop">stack</span>
-                            <span className="pd-op">: [</span>
-                            {data.stack.map((s, i) => (
-                                <span key={s}>
-                                    <span className="pd-str">"{s}"</span>
-                                    {i < data.stack.length - 1 && <span className="pd-op">, </span>}
-                                </span>
-                            ))}
-                            <span className="pd-op">],</span>
-                        </div>
-
-                        <div className="pd-line pd-i1">
-                            <span className="pd-prop">story</span>
-                            <span className="pd-op">:</span>
-                        </div>
-                        <div className="pd-line pd-i2">
-                            <span className="pd-cmt">/**</span>
-                        </div>
-                        {sentences.map((s, i) => (
-                            <div key={i} className="pd-line pd-i2">
-                                <span className="pd-cmt"> * {s.trim()}</span>
+                        <section className="sd-section">
+                            <h3 className="sd-label sd-label--stack">{t("sites.stack")}</h3>
+                            <div className="sd-chips">
+                                {data.stack.map(s => <span key={s} className="sd-chip">{s}</span>)}
                             </div>
-                        ))}
-                        <div className="pd-line pd-i2">
-                            <span className="pd-cmt"> */</span>
-                        </div>
-
-                        <div className="pd-line pd-i1">
-                            <span className="pd-prop">built</span>
-                            <span className="pd-op">: [</span>
-                        </div>
-                        {data.highlights.map((h, i) => (
-                            <div key={i} className="pd-line pd-i2 sd-highlight">
-                                <span className="pd-str">"{h}"</span>
-                                <span className="pd-op">,</span>
-                            </div>
-                        ))}
-                        <div className="pd-line pd-i1">
-                            <span className="pd-op">],</span>
-                        </div>
-
-                        <div className="pd-line">{'}'}</div>
+                        </section>
                     </div>
 
                     <div className="pd-preview-panel sd-preview-panel">
