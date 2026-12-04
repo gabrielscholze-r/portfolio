@@ -13,10 +13,93 @@
 .sd-window .pd-status-item:first-child { flex-shrink: 0; white-space: nowrap; }
 .sd-window .pd-status-item:last-child { text-align: right; }
 
-.sd-url { text-decoration: none; }
-.sd-url:hover { text-decoration: underline; color: var(--green); }
+/* ——— case study text (left panel) ——— */
+.sd-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-family: 'JetBrains Mono', monospace;
+}
 
-.sd-highlight { padding-left: 3rem; text-indent: -0.6rem; }
+.sd-niche {
+    font-size: 0.75rem;
+    color: var(--muted-color);
+}
+
+.sd-title {
+    font-size: 1.45rem;
+    font-weight: bold;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.sd-url {
+    align-self: flex-start;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.sd-url:hover { text-decoration: underline; }
+
+.sd-section { margin-top: 1.1rem; }
+
+.sd-label {
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 0.55rem;
+}
+.sd-label--story { color: var(--green); }
+.sd-label--built { color: var(--purple); }
+.sd-label--stack { color: var(--orange); }
+
+.sd-text {
+    font-size: 0.84rem;
+    line-height: 1.75;
+    color: var(--text-color);
+    margin: 0 0 0.7rem;
+}
+
+.sd-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+.sd-list li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--text-color);
+}
+.sd-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--purple);
+}
+
+.sd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+.sd-chip {
+    font-size: 0.72rem;
+    color: var(--orange);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.15rem 0.5rem;
+}
 
 .sd-preview-panel { width: 46%; }
 

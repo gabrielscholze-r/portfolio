@@ -61,7 +61,7 @@ const strings = {
 
     "sites.live": "live",
     "sites.intro":
-      "Websites I designed and built for real clients: from the first sketch to the deploy on their own domain.",
+      "A few websites I've made for people and small businesses. Each one was planned together with the person who'd use it, around how they actually work.",
     "sites.openCase": "Open case study",
     "sites.visit": "visit site",
     "sites.caseStudy": "case study",
@@ -75,9 +75,12 @@ const strings = {
     "sites.oldAlt": "old website",
     "sites.newAlt": "new website",
     "sites.compareLabel": "Drag to compare the old and the new website",
-    "sites.compareHint": "// drag to compare the old site with the new one",
+    "sites.compareHint": "Drag to compare the old site with the new one",
     "sites.screen": "Show screen",
     "sites.visitDomain": "visit",
+    "sites.story": "The story",
+    "sites.built": "What I built",
+    "sites.stack": "Technologies",
   },
   pt: {
     "nav.home": "início",
@@ -139,7 +142,7 @@ const strings = {
 
     "sites.live": "no ar",
     "sites.intro":
-      "Sites que eu desenhei e desenvolvi para clientes reais: do primeiro rascunho ao deploy no domínio deles.",
+      "Alguns sites que eu fiz para pessoas e pequenos negócios. Cada um foi pensado junto com quem ia usar, do jeito que faz sentido para o trabalho delas.",
     "sites.openCase": "Abrir estudo de caso",
     "sites.visit": "visitar site",
     "sites.caseStudy": "estudo de caso",
@@ -153,9 +156,12 @@ const strings = {
     "sites.oldAlt": "site antigo",
     "sites.newAlt": "site novo",
     "sites.compareLabel": "Arraste para comparar o site antigo com o novo",
-    "sites.compareHint": "// arraste para comparar o site antigo com o novo",
+    "sites.compareHint": "Arraste para comparar o site antigo com o novo",
     "sites.screen": "Mostrar tela",
     "sites.visitDomain": "visitar",
+    "sites.story": "A história",
+    "sites.built": "O que eu fiz",
+    "sites.stack": "Tecnologias",
   },
 };
 
