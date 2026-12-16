@@ -10,7 +10,7 @@
     font-size: 0.7rem;
     padding: 0.1rem 0.45rem;
     border-radius: 4px;
-    color: var(--tag-color);
+    color: var(--ice);
     background-color: var(--tag-bg);
     border: 1px solid var(--tag-border);
     white-space: nowrap;

@@ -1,4 +1,4 @@
-import React from 'react'
+import HomeSection from '../HomeSection'
 import './Certifications.css'
 import { useLanguage } from '../../../context/Language.jsx'
 
@@ -18,11 +18,7 @@ export default function Certifications() {
     const { lang } = useLanguage()
 
     return (
-        <section className="certs-section">
-            <div className="section-cmd-header">
-                <span className="dollar">$</span>
-                <span className="cmd-text"> ls certifications/</span>
-            </div>
+        <HomeSection id="certifications" command="ls certifications/">
             <div className="certs-grid">
                 {certs.map((c, i) => (
                     <a
@@ -43,6 +39,6 @@ export default function Certifications() {
                     </a>
                 ))}
             </div>
-        </section>
+        </HomeSection>
     )
 }

@@ -24,7 +24,7 @@
     align-items: center;
     gap: 0.75rem;
     padding: 0.55rem 1rem;
-    background-color: var(--border-color);
+    background-color: var(--bar-color);
 }
 
 .terminal-dots { display: flex; gap: 6px; }
@@ -41,7 +41,7 @@
 
 .terminal-title-text {
     font-size: 0.78rem;
-    color: var(--text-color);
+    color: var(--muted-color);
     font-family: 'JetBrains Mono', monospace;
     flex: 1;
     text-align: center;
@@ -61,7 +61,7 @@
 
 .t-user   { color: var(--green); font-weight: bold; }
 .t-sep    { color: var(--text-color); }
-.t-dir    { color: var(--primary-color); }
+.t-dir    { color: var(--ice); }
 .t-dollar { color: var(--text-color); margin-left: 2px; }
 .t-cmd {
     color: var(--text-color);
@@ -115,7 +115,7 @@
     padding: 1rem 0;
 }
 
-.hero-image-col { flex-shrink: 0; }
+.hero-image-col { flex-shrink: 0; margin-left: 10px; }
 
 .profile-pic {
     width: 200px;
@@ -124,7 +124,9 @@
     object-fit: cover;
     object-position: 55% center;
     border: 3px solid var(--primary-color);
-    box-shadow: 0 0 20px var(--glow);
+    box-shadow: 0 0 0 7px var(--surface-color),
+        0 0 0 8px color-mix(in srgb, var(--primary-color) 22%, transparent),
+        0 0 38px color-mix(in srgb, var(--primary-color) 14%, transparent);
     transition: 0.3s;
     display: block;
 }
@@ -136,7 +138,8 @@
 .hero-info-col { flex: 1; min-width: 0; }
 
 .hero-name {
-    font-size: 2rem;
+    font-size: 2.08rem;
+    letter-spacing: -0.04em;
     font-weight: bold;
     color: var(--text-color);
     margin: 0 0 0.25rem;
@@ -145,19 +148,20 @@
 }
 
 .hero-role {
-    font-size: 1rem;
-    color: var(--muted-color);
-    font-family: 'JetBrains Mono', monospace;
-    margin: 0 0 1rem;
+    font-size: 1.04rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 6px 0 1rem;
 }
 
 .hero-bio {
-    color: var(--text-color);
+    color: var(--muted-color);
     font-size: 0.9rem;
     line-height: 1.75;
-    margin-bottom: 1.25rem;
-    opacity: 0.85;
+    margin-bottom: 1.05rem;
 }
+
+.hero-bio strong { color: var(--text-color); font-weight: 600; }
 
 .hero-tags {
     display: flex;
@@ -167,24 +171,13 @@
 
 .htag {
     font-size: 0.78rem;
-    font-family: 'JetBrains Mono', monospace;
     padding: 0.18rem 0.55rem;
     border-radius: 4px;
     font-weight: bold;
-    border: 1px solid transparent;
+    color: var(--ice);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
 }
-
-.htag-blue   { background: rgba(9,105,218,0.1);   color: #075dbd; border-color: rgba(9,105,218,0.3);   }
-.htag-cyan   { background: rgba(31,136,196,0.1);  color: #07699c; border-color: rgba(31,136,196,0.3);  }
-.htag-orange { background: rgba(188,76,0,0.1);    color: #a43e00; border-color: rgba(188,76,0,0.3);    }
-.htag-green  { background: rgba(26,127,55,0.1);   color: #146e2f; border-color: rgba(26,127,55,0.3);   }
-.htag-red    { background: rgba(207,34,46,0.1);   color: #bc1f29; border-color: rgba(207,34,46,0.3);    }
-
-[data-theme="dark"] .htag-blue   { background: rgba(88,166,255,0.1);  color: #58a6ff; border-color: rgba(88,166,255,0.3);  }
-[data-theme="dark"] .htag-cyan   { background: rgba(64,196,255,0.1);  color: #40c4ff; border-color: rgba(64,196,255,0.3);  }
-[data-theme="dark"] .htag-orange { background: rgba(255,166,87,0.1);  color: #ffa657; border-color: rgba(255,166,87,0.3);  }
-[data-theme="dark"] .htag-green  { background: rgba(63,185,80,0.1);   color: #3fb950; border-color: rgba(63,185,80,0.3);   }
-[data-theme="dark"] .htag-red    { background: rgba(255,100,100,0.1); color: #ff6464; border-color: rgba(255,100,100,0.3); }
 
 @media (max-width: 800px) {
     .hero-section { padding: 1.5rem 1rem 1rem; }
@@ -194,9 +187,10 @@
         text-align: center;
     }
     .profile-pic { width: 140px; height: 140px; }
-    .hero-name { font-size: 1.4rem; }
+    .hero-image-col { margin-left: 0; }
+    .hero-name { font-size: clamp(1.12rem, 5.5vw, 1.5rem); }
     .hero-role { font-size: 0.9rem; }
-    .hero-bio { font-size: 0.85rem; }
+    .hero-bio { font-size: 0.85rem; text-align: left; }
     .hero-tags { justify-content: center; }
     .terminal-body { padding: 1rem; }
     .terminal-prompt-line { font-size: 0.75rem; }
@@ -214,7 +208,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
-    min-height: 42px;
+    min-height: 44px;
+    font-weight: 600;
     font-size: 0.875rem;
     border: 1px solid var(--border-color);
     padding: 0.5rem 1rem;
@@ -226,7 +221,7 @@
 
 .hero-actions .hero-primary {
     background: var(--primary-color);
-    color: var(--surface-color);
+    color: var(--on-primary);
     border-color: var(--primary-color);
     font-weight: bold;
 }
@@ -234,6 +229,19 @@
 .hero-actions a:hover {
     border-color: var(--primary-color);
     box-shadow: 0 0 0 4px var(--glow);
+}
+
+.hero-actions .experience-link {
+    border-color: transparent;
+    color: var(--ice);
+    font-weight: 400;
+}
+
+.hero-actions .experience-link:hover {
+    box-shadow: none;
+    border-color: transparent;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .hero-primary i { transition: transform 0.2s; }
@@ -278,7 +286,7 @@
     min-width: 40px;
     min-height: 38px;
     background: transparent;
-    color: var(--primary-color);
+    color: var(--ice);
     border: none;
     border-radius: 5px;
 }
@@ -298,7 +306,7 @@
 .terminal-output a { color: var(--primary-color); overflow-wrap: anywhere; padding: 0.45rem 0; }
 
 @media (max-width: 800px) {
-    .hero-actions { justify-content: center; gap: 0.5rem; }
+    .hero-actions { justify-content: center; gap: 0.25rem 0.5rem; margin-top: 1rem; }
     .hero-actions a { padding: 0.45rem 0.7rem; font-size: 0.82rem; min-height: 44px; }
     .terminal-console { margin-inline: -1rem; padding: 0.35rem 1rem; }
     .terminal-input-line input { font-size: 1rem; }
@@ -310,14 +318,52 @@
     .terminal-input-line :is(.t-user, .t-sep, .t-dir) { display: none; }
     .terminal-input-line .t-dollar { color: var(--green); font-weight: bold; }
     .hero-content { padding: 0.25rem 0 0.5rem; }
-    .hero-name { font-size: clamp(1.15rem, 5.6vw, 1.4rem); }
     .hero-bio { line-height: 1.65; margin-bottom: 1rem; text-wrap: pretty; }
-    .hero-tags { gap: 0.35rem; }
-    .htag { font-size: 0.72rem; padding: 0.18rem 0.35rem; }
+    .hero-tags { gap: 6px; }
+    .htag { font-size: 0.74rem; padding: 0.18rem 0.35rem; }
     .profile-pic { width: 120px; height: 120px; }
 }
 
 @media (max-width: 360px) {
     .hero-actions a { padding: 0.4rem; gap: 0.3rem; font-size: 0.77rem; }
     .terminal-title-text { font-size: 0.7rem; }
+}
+
+.home-section {
+    width: min(920px, 100% - 4rem);
+    margin: 2.25rem auto 1.5rem;
+    scroll-margin-top: 1.5rem;
+}
+
+.home-section:last-child { margin-bottom: 4rem; }
+
+.section-cmd-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--muted-color);
+    font-size: 0.8rem;
+}
+
+.section-cmd-header h2 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 1.25rem;
+    letter-spacing: -0.04em;
+    font-weight: bold;
+}
+
+.section-cmd-header b { color: var(--primary-color); }
+
+@media (max-width: 800px) {
+    .home-section { width: calc(100% - 2rem); margin-block: 1.75rem 1rem; }
+}
+
+@media (max-width: 620px) {
+    .section-cmd-header { align-items: start; flex-direction: column; font-size: 0.73rem; }
+    .section-cmd-header h2 { font-size: 1.13rem; }
 }

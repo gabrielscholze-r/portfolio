@@ -1,4 +1,4 @@
-import React from 'react'
+import HomeSection from '../HomeSection'
 import DetailItem from '../detailItem/DetailItem'
 import './Professional.css'
 import { useLanguage } from '../../../context/Language.jsx'
@@ -6,49 +6,45 @@ import { useLanguage } from '../../../context/Language.jsx'
 const jobs = {
     en: [
         {
-            title: "Fullstack Developer",
+            title: "Full Stack Developer",
             date: "March 2023 – Present",
             place: "Sumersoft",
-            description: ".NET & React Fullstack Developer",
+            description: "C# (.NET) · React · SQL Server",
             advancedDescription: [
-                "Led the development and maintenance of LMS, a web-based loan management system, ensuring high performance and reliability across the .NET (C#) backend and React.js frontend",
-                "Implemented database adjustments to enhance data consistency, significantly reducing reporting discrepancies",
-                "Engineered automated weekly/monthly reports, greatly improving data accessibility and eliminating extensive manual compilation efforts for key stakeholders",
+                "Improved data consistency in the loan management system to reduce reporting discrepancies.",
+                "Automated weekly and monthly reports, replacing manual data compilation.",
             ],
         },
         {
             title: "Backend Intern",
             date: "June 2022 – February 2023",
             place: "Celepar",
-            description: "Java Backend Development",
+            description: "Java · JSP · PostgreSQL",
             advancedDescription: [
-                "Contributed to the development and testing of internal management systems, primarily using Java (JSP) and PostgreSQL for state-level applications",
-                "Significantly advanced Java backend development skills and sharpened key soft skills through focused training",
-                "Gained practical experience with the MVC design pattern, contributing to a robust codebase",
+                "Helped develop and test internal management systems for the state government.",
+                "Worked with the MVC pattern on Java applications with JSP views.",
             ],
         },
     ],
     pt: [
         {
-            title: "Desenvolvedor Fullstack",
+            title: "Desenvolvedor Full Stack",
             date: "Março 2023 – Atual",
             place: "Sumersoft",
-            description: "Desenvolvedor Fullstack .NET & React",
+            description: "C# (.NET) · React · SQL Server",
             advancedDescription: [
-                "Liderei o desenvolvimento e a manutenção do LMS, um sistema web de gestão de empréstimos, garantindo desempenho e confiabilidade no backend .NET (C#) e no frontend React.js",
-                "Fiz ajustes no banco de dados para melhorar a consistência dos dados, reduzindo bastante as divergências nos relatórios",
-                "Desenvolvi relatórios semanais e mensais automatizados, facilitando o acesso aos dados e eliminando um grande trabalho manual de compilação para as principais partes interessadas",
+                "Ajustei o banco de dados do sistema de empréstimos para reduzir divergências nos relatórios.",
+                "Automatizei os relatórios semanais e mensais, eliminando a compilação manual dos dados.",
             ],
         },
         {
             title: "Estagiário de Backend",
             date: "Junho 2022 – Fevereiro 2023",
             place: "Celepar",
-            description: "Desenvolvimento Backend em Java",
+            description: "Java · JSP · PostgreSQL",
             advancedDescription: [
-                "Contribuí com o desenvolvimento e os testes de sistemas internos de gestão, principalmente com Java (JSP) e PostgreSQL, para aplicações do governo do estado",
-                "Evoluí bastante no desenvolvimento backend em Java e aprimorei soft skills importantes com treinamentos focados",
-                "Ganhei experiência prática com o padrão de projeto MVC, contribuindo para uma base de código sólida",
+                "Contribuí para o desenvolvimento e os testes de sistemas internos de gestão do governo estadual.",
+                "Trabalhei com o padrão MVC em aplicações Java com telas em JSP.",
             ],
         },
     ],
@@ -58,16 +54,12 @@ export default function Professional() {
     const { lang } = useLanguage()
 
     return (
-        <section className="professional-section" id="experience" tabIndex={-1}>
-            <div className="section-cmd-header">
-                <span className="dollar">$</span>
-                <span className="cmd-text"> cat ~/.career/experience.log</span>
-            </div>
+        <HomeSection id="experience" command="cat ~/.career/experience.log">
             <div className="git-log-wrapper">
                 {jobs[lang].map(job => (
                     <DetailItem key={job.place} {...job} />
                 ))}
             </div>
-        </section>
+        </HomeSection>
     )
 }

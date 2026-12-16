@@ -2,10 +2,7 @@
     display: flex;
     margin-left: auto;
     align-items: center;
-    --accent: var(--primary-color);
 }
-
-.devlog-page .carousel-nav { --accent: var(--purple); }
 
 .carousel-btn, .carousel-dot {
     display: grid;
@@ -24,8 +21,8 @@
 }
 
 .carousel-btn:hover:not(:disabled) {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
 }
 
 .carousel-btn:disabled { opacity: 0.35; }
@@ -41,6 +38,6 @@
 
 .carousel-dot:hover::before { background: var(--muted-color); }
 .carousel-dot[aria-current]::before {
-    background: var(--accent);
+    background: var(--primary-color);
     transform: scale(1.3);
 }

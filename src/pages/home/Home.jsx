@@ -9,7 +9,7 @@ import me from '../../assets/img/gabrielscholzerosa.avif'
 import { useLanguage } from '../../context/Language.jsx'
 
 export default function Home() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
 
   return (
     <div className="home-page">
@@ -42,14 +42,16 @@ export default function Home() {
                 </h1>
                 <p className="hero-role">{t("home.role")}</p>
                 <p className="hero-bio">
-                  {t("home.bio")}
+                  {lang === 'pt' ? (
+                    <>Na Sumersoft, liderei o desenvolvimento de um sistema de empréstimos com <strong>C# (.NET) e React</strong> para clientes dos EUA. Também trabalhei com <strong>Java</strong> na Celepar. Automatizei o deploy deste portfólio com <strong>GitHub Actions</strong>.</>
+                  ) : (
+                    <>At Sumersoft, I led development of a loan management system for US clients using <strong>C# (.NET) and React</strong>. I also worked with <strong>Java</strong> at Celepar. I automated deployment of this portfolio with <strong>GitHub Actions</strong>.</>
+                  )}
                 </p>
                 <div className="hero-tags">
-                  <span className="htag htag-blue">C# .NET</span>
-                  <span className="htag htag-red">Java</span>
-                  <span className="htag htag-cyan">React.js</span>
-                  <span className="htag htag-orange">Go</span>
-                  <span className="htag htag-green">SQL Server</span>
+                  {['C# .NET', 'React', 'Java', 'SQL Server', 'CI/CD'].map(tech => (
+                    <span className="htag" key={tech}>{tech}</span>
+                  ))}
                 </div>
                 <div className="hero-actions">
                   <Link to="/projects" className="hero-primary">
@@ -57,6 +59,9 @@ export default function Home() {
                   </Link>
                   <a href="/assets/Cv.pdf" download>
                     <i className="bi bi-download" /> {t('home.cv')}
+                  </a>
+                  <a href="#experience" className="experience-link">
+                    {t('home.experience')} <i className="bi bi-arrow-down" />
                   </a>
                 </div>
               </div>
@@ -66,8 +71,8 @@ export default function Home() {
         </div>
       </section>
 
-      <Skills />
       <Professional />
+      <Skills />
       <Education />
       <Certifications />
     </div>

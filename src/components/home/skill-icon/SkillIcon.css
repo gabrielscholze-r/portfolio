@@ -9,8 +9,8 @@
     position: relative;
 }
 
-.skill-row:hover {
-    background-color: rgba(128, 128, 128, 0.08);
+.skill-details:not([open]) .skill-row:hover {
+    background: var(--glow);
 }
 
 .skill-icon-wrap {
@@ -22,7 +22,7 @@
 }
 
 .skill-devicon {
-    font-size: 2.6rem;
+    font-size: 2.15rem;
     color: var(--primary-color);
     transition: transform 0.2s;
     line-height: 1;
@@ -35,51 +35,36 @@
 .skill-info {
     flex: 1;
     min-width: 0;
-}
-
-.skill-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 5px;
+    display: grid;
+    gap: 3px;
 }
 
 .skill-name {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--text-color);
     font-weight: 600;
 }
 
-.skill-pct {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
+.skill-context {
+    font-size: 0.76rem;
     color: var(--muted-color);
 }
 
-.skill-bar-track {
-    display: block;
-    width: 100%;
-    height: 5px;
-    background-color: var(--border-color);
-    border-radius: 3px;
-    overflow: hidden;
-}
-
-.skill-bar-fill {
-    display: block;
-    height: 100%;
-    background: linear-gradient(90deg, var(--primary-color), var(--green));
-    border-radius: 3px;
+.skill-row::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.75rem 0;
+    height: 1px;
+    background: var(--border-color);
     transform-origin: left;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .skill-scanning .skill-details:not(.skill-scanned) .skill-bar-fill {
+    .skill-scanning .skill-details:not(.skill-scanned) .skill-row::after {
         transform: scaleX(0);
     }
 
-    .skill-scanned .skill-bar-fill {
+    .skill-scanned .skill-row::after {
         animation: skill-scan 560ms cubic-bezier(.22, 1, .36, 1) backwards;
     }
 
@@ -96,11 +81,11 @@
 }
 
 @media (min-width: 801px) {
-    .skill-scanned:nth-child(even) .skill-bar-fill { animation-delay: 75ms; }
+    .skill-scanned:nth-child(even) .skill-row::after { animation-delay: 75ms; }
 }
 
 @keyframes skill-scan {
-    from { transform: scaleX(0); }
+    from { transform: scaleX(0); background: var(--primary-color); }
 }
 
 .skill-details {
@@ -109,12 +94,19 @@
 }
 
 .skill-details[open] { background: var(--glow); }
-.skill-details ul {
-    margin: 0;
-    padding: 0.25rem 1rem 1rem 3rem;
+.skill-example {
+    padding: 0.6rem 1rem 1rem;
     font-size: 0.84rem;
     line-height: 1.65;
     color: var(--text-color);
+}
+
+.skill-example p { margin: 0; }
+.skill-example a {
+    display: inline-block;
+    color: var(--ice);
+    padding-top: 0.6rem;
+    text-underline-offset: 4px;
 }
 
 .skill-row::-webkit-details-marker { display: none; }

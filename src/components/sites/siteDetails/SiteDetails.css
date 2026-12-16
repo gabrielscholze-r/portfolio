@@ -52,8 +52,8 @@
     margin: 0 0 0.55rem;
 }
 .sd-label--story { color: var(--green); }
-.sd-label--built { color: var(--purple); }
-.sd-label--stack { color: var(--orange); }
+.sd-label--built { color: var(--ice); }
+.sd-label--stack { color: var(--primary-color); }
 
 .sd-text {
     font-size: 0.84rem;
@@ -85,7 +85,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--purple);
+    background: var(--ice);
 }
 
 .sd-chips {
@@ -95,7 +95,7 @@
 }
 .sd-chip {
     font-size: 0.72rem;
-    color: var(--orange);
+    color: var(--ice);
     border: 1px solid var(--border-color);
     border-radius: 4px;
     padding: 0.15rem 0.5rem;
@@ -258,7 +258,7 @@
 }
 
 .sd-live-dot {
-    background: #3fb950;
+    background: var(--on-primary);
     box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
 }
 

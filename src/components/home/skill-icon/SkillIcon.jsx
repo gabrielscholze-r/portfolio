@@ -1,6 +1,8 @@
+import { useLanguage } from '../../../context/Language'
 import './SkillIcon.css'
 
-export default function SkillBar({ icon, title, list, exp }) {
+export default function SkillIcon({ icon, title, context, description, link }) {
+    const { lang } = useLanguage()
     return (
         <details className="skill-details" name="skill">
             <summary className="skill-row">
@@ -8,19 +10,19 @@ export default function SkillBar({ icon, title, list, exp }) {
                     <i className={`${icon} skill-devicon`} aria-hidden="true" />
                 </span>
                 <span className="skill-info">
-                    <span className="skill-header">
-                        <span className="skill-name">{title}</span>
-                        <span className="skill-pct">{exp}%</span>
-                    </span>
-                    <span className="skill-bar-track">
-                        <span className="skill-bar-fill" style={{ width: `${exp}%` }} />
-                    </span>
+                    <span className="skill-name">{title}</span>
+                    <span className="skill-context">{context}</span>
                 </span>
                 <i className="bi bi-chevron-down" aria-hidden="true" />
             </summary>
-            <ul>
-                {list.map(text => <li key={text}>{text}</li>)}
-            </ul>
+            <div className="skill-example">
+                <p>{description}</p>
+                {link && (
+                    <a href={link} target="_blank" rel="noreferrer">
+                        {lang === 'pt' ? 'Ver no GitHub' : 'View on GitHub'} <i className="bi bi-arrow-up-right" />
+                    </a>
+                )}
+            </div>
         </details>
     )
 }

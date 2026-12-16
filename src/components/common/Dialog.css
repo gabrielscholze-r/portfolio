@@ -57,6 +57,6 @@ html:has(.dialog-layer[open]) { overflow: hidden; }
     position: fixed;
     top: 0.75rem;
     right: 1rem;
-    background: #161b22;
-    color: white;
+    background: var(--surface-color);
+    color: var(--text-color);
 }

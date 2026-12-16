@@ -19,15 +19,15 @@ export default function PortfolioModal({ info, close }) {
                 <div className="deploy-section mt-4">
                     <h5><i className="bi bi-cloud-upload me-2"></i>{t('modal.deploy')}</h5>
                     <div className="deploy-item">
-                        <i className="bi bi-droplet-fill text-primary me-2"></i>
+                        <i className="bi bi-droplet-fill text-primary-color me-2"></i>
                         {t('modal.hosting')}
                     </div>
                     <div className="deploy-item">
-                        <i className="bi bi-server text-success me-2"></i>
+                        <i className="bi bi-server text-primary-color me-2"></i>
                         {t('modal.server')}
                     </div>
                     <div className="deploy-item">
-                        <i className="bi bi-gear-wide-connected text-warning me-2"></i>
+                        <i className="bi bi-gear-wide-connected text-primary-color me-2"></i>
                         {t('modal.cicd')}
                     </div>
                 </div>

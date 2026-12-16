@@ -15,7 +15,7 @@
     align-items: center;
     gap: 0.75rem;
     padding: 0.25rem 0.5rem 0.25rem 0.75rem;
-    background: var(--border-color);
+    background: var(--bar-color);
     border-bottom: 1px solid var(--border-color);
     flex-shrink: 0;
 }
@@ -85,7 +85,7 @@
     padding-right: 1.5rem;
 }
 
-.dd-kw      { color: var(--purple); }
+.dd-kw      { color: var(--ice); }
 .dd-heading { color: var(--titles); font-size: 1rem; font-weight: 600; }
 .dd-cmt     { color: var(--muted-color); font-style: italic; }
 .dd-op      { color: var(--muted-color); }
@@ -106,7 +106,7 @@
     gap: 0.4rem;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.7rem;
-    color: var(--surface-color);
+    color: var(--on-primary);
 }
 
 @media (max-width: 700px) {

@@ -1,5 +1,4 @@
 import { email, linkedin } from '../../../util/contact'
-import React from 'react'
 import './Footer.css'
 import { toast } from 'react-toastify/unstyled';
 import { useLanguage } from '../../../context/Language.jsx';
@@ -7,8 +6,9 @@ import { useLanguage } from '../../../context/Language.jsx';
 export default function Footer() {
     const { t } = useLanguage();
 
-    function copyMail() {
-        navigator.clipboard.writeText(email).then(() => {
+    async function copyMail() {
+        try {
+            await navigator.clipboard.writeText(email);
             toast.success(t('footer.emailCopied'), {
                 position: "bottom-right",
                 className: "custom-toast",
@@ -18,7 +18,9 @@ export default function Footer() {
                 pauseOnHover: false,
                 draggable: false,
             });
-        });
+        } catch {
+            toast.info(email, { className: "custom-toast", autoClose: false });
+        }
     }
 
     return (
@@ -38,14 +40,17 @@ export default function Footer() {
                         href={linkedin}
                         title="LinkedIn"
                     >
-                        <i className="bi bi-linkedin"></i>
+                        <i className="bi bi-linkedin"></i> LinkedIn
+                    </a>
+                    <a className="footer-link" href="https://github.com/gabrielscholze-r" target="_blank" rel="noreferrer">
+                        <i className="bi bi-github"></i> GitHub
                     </a>
                     <button
                         className="footer-link footer-link-btn"
                         onClick={copyMail}
                         title={t("footer.copyEmail")}
                     >
-                        <i className="bi bi-envelope-fill"></i>
+                        <i className="bi bi-envelope-fill"></i> {t("footer.copyEmail")}
                     </button>
                     <a
                         href="/assets/Cv.pdf"

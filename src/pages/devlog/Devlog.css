@@ -20,7 +20,7 @@
 
 .devlog-icon {
     font-size: 1.4rem;
-    color: var(--purple);
+    color: var(--primary-color);
 }
 
 .devlog-title {
@@ -50,7 +50,7 @@
 }
 .git-log-cmd .dollar       { color: var(--green);      font-weight: bold; }
 .git-log-cmd .git-cmd-text { color: var(--text-color); }
-.git-log-cmd .git-branch-filter { color: var(--purple); }
+.git-log-cmd .git-branch-filter { color: var(--ice); }
 
 .devlog-filter-row {
     display: flex;
@@ -88,13 +88,10 @@
 .filter-tab:hover { border-color: var(--primary-color); color: var(--text-color); }
 
 .filter-tab.active {
-    border-color: var(--purple);
-    color: var(--purple);
-    background-color: rgba(130, 80, 223, 0.1);
-}
-[data-theme="dark"] .filter-tab.active {
-    color: var(--purple);
-    background-color: rgba(188, 140, 255, 0.1);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background-color: var(--glow);
+    font-weight: bold;
 }
 
 .devlog-list { display: flex; flex-direction: column; }
