@@ -1,4 +1,5 @@
 .commit-row {
+    position: relative;
     display: flex;
     gap: 0;
     cursor: pointer;
@@ -127,17 +128,19 @@
 }
 
 .commit-expand {
+    background: transparent;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     color: var(--primary-color);
-    opacity: 0;
-    transition: opacity 0.15s;
+    border: 0;
+    padding: 0;
+
     display: flex;
     align-items: center;
     gap: 0.25rem;
 }
 
-.commit-row:hover .commit-expand { opacity: 1; }
+.commit-row:hover .commit-expand { text-decoration: underline; }
 
 @media (max-width: 800px) {
     .commit-meta { gap: 0.25rem; flex-direction: column; align-items: flex-start; }
@@ -156,4 +159,8 @@
     }
     .commit-title-text { font-size: 0.82rem; white-space: normal; }
     .commit-date { margin-left: 0; }
+}
+
+@media (max-width: 480px) {
+    .commit-title-text { overflow-wrap: anywhere; }
 }

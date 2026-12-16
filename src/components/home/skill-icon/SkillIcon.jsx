@@ -1,32 +1,26 @@
-import React, { useState } from 'react'
 import './SkillIcon.css'
-import Tooltip from '../tooltip/Tooltip'
 
 export default function SkillBar({ icon, title, list, exp }) {
-    const [hover, setHover] = useState(false)
-
     return (
-        <div
-            className="skill-row"
-            onMouseEnter={() => setHover(true)}
-            onMouseLeave={() => setHover(false)}
-        >
-            <div className="skill-icon-wrap">
-                <i className={`${icon} skill-devicon`}></i>
-            </div>
-            <div className="skill-info">
-                <div className="skill-header">
-                    <span className="skill-name">{title}</span>
-                    <span className="skill-pct">{exp}%</span>
-                </div>
-                <div className="skill-bar-track">
-                    <div
-                        className="skill-bar-fill"
-                        style={{ width: `${exp}%` }}
-                    ></div>
-                </div>
-            </div>
-            <Tooltip hover={hover} title={title} list={list} exp={exp} />
-        </div>
+        <details className="skill-details" name="skill">
+            <summary className="skill-row">
+                <span className="skill-icon-wrap">
+                    <i className={`${icon} skill-devicon`} aria-hidden="true" />
+                </span>
+                <span className="skill-info">
+                    <span className="skill-header">
+                        <span className="skill-name">{title}</span>
+                        <span className="skill-pct">{exp}%</span>
+                    </span>
+                    <span className="skill-bar-track">
+                        <span className="skill-bar-fill" style={{ width: `${exp}%` }} />
+                    </span>
+                </span>
+                <i className="bi bi-chevron-down" aria-hidden="true" />
+            </summary>
+            <ul>
+                {list.map(text => <li key={text}>{text}</li>)}
+            </ul>
+        </details>
     )
 }

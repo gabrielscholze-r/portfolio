@@ -13,21 +13,16 @@ function fakeHash(str) {
     return Math.abs(h).toString(16).padStart(7, '0').slice(0, 7);
 }
 
-export default function DevlogItem({ data: original, anyOpen, setAny, isLast }) {
+export default function DevlogItem({ data: original, isLast }) {
     const { lang, t } = useLanguage();
     const data = localize(original, lang);
     const [open, setOpen] = useState(false);
-
-    const handleOpen = () => {
-        if (!anyOpen) { setAny(true); setOpen(true); }
-    };
-    const handleClose = () => { setAny(false); setOpen(false); };
 
     const hash = fakeHash(original.title);
 
     return (
         <>
-            <div className="commit-row" onClick={handleOpen}>
+            <div className="commit-row">
                 <div className="commit-gutter">
                     <div className={`commit-dot ${data.isPortfolioChange ? "commit-dot--portfolio" : ""}`}></div>
                     {!isLast && <div className="commit-line"></div>}
@@ -49,12 +44,12 @@ export default function DevlogItem({ data: original, anyOpen, setAny, isLast }) 
                         <span className="commit-date">{formatDates(data.date, lang)}</span>
                     </div>
                     <p className="commit-desc">{data.description}</p>
-                    <span className="commit-expand">
+                    <button onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={`${t("devlog.readMore")} · ${data.title}`} className="commit-expand">
                         <i className="bi bi-chevron-right"></i> {t("devlog.readMore")}
-                    </span>
+                    </button>
                 </div>
             </div>
-            <DevlogDetail data={data} onClose={handleClose} open={open} />
+            <DevlogDetail data={data} onClose={() => setOpen(false)} open={open} />
         </>
     );
 }

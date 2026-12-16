@@ -1,46 +1,20 @@
-.dd-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    z-index: 99999;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.25s ease, visibility 0.25s;
-}
-.dd-backdrop--open { opacity: 1; visibility: visible; }
-
 .dd-window {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.93);
     width: min(92vw, 760px);
     height: min(86vh, 620px);
     background: var(--surface-color);
     border: 1px solid var(--border-color);
     border-radius: 10px;
     box-shadow: 0 24px 64px var(--boxshadow);
-    z-index: 100000;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
-}
-.dd-window--open {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, -50%) scale(1);
 }
 
 .dd-titlebar {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.45rem 0.75rem;
+    padding: 0.25rem 0.5rem 0.25rem 0.75rem;
     background: var(--border-color);
     border-bottom: 1px solid var(--border-color);
     flex-shrink: 0;
@@ -58,7 +32,7 @@
 .dd-dot-yellow { background: #febc2e; }
 .dd-dot-green  { background: #28c840; }
 
-.dd-tabs { flex: 1; display: flex; }
+.dd-tabs { min-width: 0; overflow-wrap: anywhere; flex: 1; display: flex; }
 
 .dd-tab-active {
     font-family: 'JetBrains Mono', monospace;
@@ -74,17 +48,6 @@
     align-items: center;
     gap: 0.4rem;
 }
-
-.dd-close-x {
-    color: var(--muted-color);
-    cursor: pointer;
-    font-size: 0.85rem;
-    padding: 0.2rem 0.45rem;
-    border-radius: 4px;
-    transition: color 0.15s, background 0.15s;
-    line-height: 1;
-}
-.dd-close-x:hover { color: var(--text-color); background: rgba(128, 128, 128, 0.15); }
 
 .dd-body {
     flex: 1;
@@ -143,10 +106,13 @@
     gap: 0.4rem;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.7rem;
-    color: #fff;
+    color: var(--surface-color);
 }
 
 @media (max-width: 700px) {
     .dd-window { width: 92vw; height: min(92vh, 740px); }
     .dd-para   { font-size: 0.78rem; }
 }
+
+.dd-tab-active { min-width: 0; }
+.dd-filename { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

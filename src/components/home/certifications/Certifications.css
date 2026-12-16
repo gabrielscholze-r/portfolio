@@ -22,7 +22,7 @@
 
 .certs-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
     gap: 0.6rem;
 }
 
@@ -64,9 +64,7 @@
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--text-color);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
 }
 
 .cert-org {
@@ -86,9 +84,4 @@
 
 @media (max-width: 800px) {
     .certs-section { padding: 2rem 1.5rem 3rem; }
-    .certs-grid { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 480px) {
-    .certs-grid { grid-template-columns: 1fr; }
 }

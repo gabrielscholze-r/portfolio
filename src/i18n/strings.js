@@ -17,8 +17,18 @@ const strings = {
 
     "home.role": "// Fullstack Developer",
     "home.bio":
-      "Welcome! I'm a Full Stack Developer with three years of experience, primarily working with C# (.NET) and React.js. In my current role, I'm deeply involved in a web-based loan management system for U.S. clients. I graduated in Computer Science (2024) and I'm pursuing a Postgraduate Degree in Mobile Application Development.",
-    "home.experience": "Experience:",
+      "I have three years of full stack experience, mainly with C# (.NET) and React.js. I currently work on a loan management platform for US clients. I graduated in Computer Science in 2024 and am pursuing a postgraduate degree in mobile app development.",
+    "common.close": "Close",
+    "nav.dark": "Dark mode",
+    "home.projects": "View projects",
+    "home.cv": "Download CV",
+    "home.command": "Portfolio command",
+    "home.hint": "Type a command",
+    "home.run": "Run command",
+    "home.unknown": "Unknown command. Try one of these.",
+    "page.prev": "Previous page",
+    "page.next": "Next page",
+    "page.number": "Page",
 
     "footer.emailCopied": "Email copied!",
     "footer.copyEmail": "Copy email",
@@ -98,8 +108,18 @@ const strings = {
 
     "home.role": "// Desenvolvedor Fullstack",
     "home.bio":
-      "Bem-vindo! Sou Desenvolvedor Full Stack com três anos de experiência, trabalhando principalmente com C# (.NET) e React.js. No meu trabalho atual, atuo diretamente em um sistema web de gestão de empréstimos para clientes dos Estados Unidos. Me formei em Ciência da Computação (2024) e estou cursando uma Pós-Graduação em Desenvolvimento de Aplicativos Móveis.",
-    "home.experience": "Experiência:",
+      "Tenho três anos de experiência em desenvolvimento web, principalmente com C# (.NET) e React.js. Hoje trabalho em um sistema de gestão de empréstimos para clientes dos EUA. Me formei em Ciência da Computação em 2024 e curso uma pós-graduação em desenvolvimento de aplicativos móveis.",
+    "common.close": "Fechar",
+    "nav.dark": "Modo escuro",
+    "home.projects": "Ver projetos",
+    "home.cv": "Baixar CV",
+    "home.command": "Comando do portfólio",
+    "home.hint": "Digite um comando",
+    "home.run": "Executar comando",
+    "home.unknown": "Comando desconhecido. Experimente uma das opções.",
+    "page.prev": "Página anterior",
+    "page.next": "Próxima página",
+    "page.number": "Página",
 
     "footer.emailCopied": "E-mail copiado!",
     "footer.copyEmail": "Copiar e-mail",

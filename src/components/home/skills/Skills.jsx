@@ -1,10 +1,30 @@
-import React from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import './Skills.css'
 import SkillBar from '../skill-icon/SkillIcon'
 import { useLanguage } from '../../../context/Language.jsx'
 
 export default function Skills() {
     const { lang } = useLanguage()
+    const grid = useRef(null)
+
+    useLayoutEffect(() => {
+        if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue
+                entry.target.classList.add('skill-scanned')
+                observer.unobserve(entry.target)
+            }
+        })
+        const container = grid.current
+        container.classList.add('skill-scanning')
+        for (const row of container.children) observer.observe(row)
+        return () => {
+            observer.disconnect()
+            container.classList.remove('skill-scanning')
+        }
+    }, [])
 
     const skills = [
         { icon: "devicon-java-plain-wordmark",           title: "Java",        exp: 70, list: { en: ["1 year of experience in Java development"], pt: ["1 ano de experiência com desenvolvimento em Java"] } },
@@ -19,12 +39,12 @@ export default function Skills() {
     ]
 
     return (
-        <section className="skills-section">
+        <section className="skills-section" id="skills" tabIndex={-1}>
             <div className="section-cmd-header">
                 <span className="dollar">$</span>
                 <span className="cmd-text"> skill-scan --verbose</span>
             </div>
-            <div className="skills-grid">
+            <div className="skills-grid" ref={grid}>
                 {skills.map((s, i) => (
                     <SkillBar key={i} icon={s.icon} title={s.title} exp={s.exp} list={s.list[lang]} />
                 ))}

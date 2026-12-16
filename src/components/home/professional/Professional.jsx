@@ -58,7 +58,7 @@ export default function Professional() {
     const { lang } = useLanguage()
 
     return (
-        <section className="professional-section">
+        <section className="professional-section" id="experience" tabIndex={-1}>
             <div className="section-cmd-header">
                 <span className="dollar">$</span>
                 <span className="cmd-text"> cat ~/.career/experience.log</span>

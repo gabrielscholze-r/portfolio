@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react'
+import Dialog, { Lightbox } from '../../common/Dialog'
+import { useState } from 'react'
 import './ProjectDetails.css'
 import { useLanguage } from '../../../context/Language.jsx'
 
@@ -6,24 +7,14 @@ export default function ProjectDetails({ data, onClose, image, modal, meta }) {
     const { t } = useLanguage()
     const [lightbox, setLightbox] = useState(false)
 
-    useEffect(() => {
-        const onKey = (e) => { if (e.key === 'Escape') { if (lightbox) setLightbox(false); else onClose(); } }
-        window.addEventListener('keydown', onKey)
-        return () => window.removeEventListener('keydown', onKey)
-    }, [lightbox, onClose])
+    if (!modal) return null
 
     const sentences = data.advancedDescription
         .split(/\. (?=\p{Lu})/u)
         .map((s, i, arr) => (i < arr.length - 1 ? s + '.' : s))
 
     return (
-        <>
-            <div
-                className={`pd-backdrop ${modal ? 'pd-backdrop--open' : ''}`}
-                onClick={onClose}
-            />
-            <div className={`pd-window ${modal ? 'pd-window--open' : ''}`}>
-
+        <Dialog title={data.title} className="pd-window" onClose={onClose}>
                 <div className="pd-titlebar">
                     <div className="ide-dots">
                         <span className="idot idot-red"  onClick={onClose} style={{ cursor: 'pointer' }} />
@@ -36,7 +27,7 @@ export default function ProjectDetails({ data, onClose, image, modal, meta }) {
                             {data.title}.md
                         </span>
                     </div>
-                    <span className="pd-close-x" onClick={onClose}>✕</span>
+                    <button className="dialog-close" aria-label={t('common.close')} onClick={onClose}>✕</button>
                 </div>
 
                 <div className="pd-body">
@@ -88,12 +79,12 @@ export default function ProjectDetails({ data, onClose, image, modal, meta }) {
 
                     <div className="pd-preview-panel">
                         <span className="pd-preview-label">{t("projects.preview")}</span>
-                        <div className="pd-img-wrap" onClick={() => setLightbox(true)} title={t("projects.expand")}>
+                        <button className="pd-img-wrap" onClick={() => setLightbox(true)} aria-label={t("projects.expand")}>
                             <img src={image} alt={data.title} className="pd-img" />
-                            <div className="pd-img-overlay">
+                            <span className="pd-img-overlay">
                                 <i className="bi bi-arrows-fullscreen" />
-                            </div>
-                        </div>
+                            </span>
+                        </button>
 
                         <div className="pd-links">
                             {data.github && (
@@ -121,13 +112,9 @@ export default function ProjectDetails({ data, onClose, image, modal, meta }) {
                         {meta?.lang}
                     </span>
                 </div>
-            </div>
-            {lightbox && (
-                <div className="pd-lightbox" onClick={() => setLightbox(false)}>
-                    <img src={image} alt={data.title} className="pd-lightbox-img" onClick={e => e.stopPropagation()} />
-                    <span className="pd-lightbox-close" onClick={() => setLightbox(false)}>✕</span>
-                </div>
-            )}
-        </>
+                {lightbox && (
+                    <Lightbox title={data.title} image={image} onClose={() => setLightbox(false)} />
+                )}
+        </Dialog>
     )
 }

@@ -1,22 +1,15 @@
-import React, { useEffect } from 'react'
+import Dialog from '../common/Dialog'
 import './PortfolioModal.css'
 import { useLanguage } from '../../context/Language.jsx'
 
 export default function PortfolioModal({ info, close }) {
     const { t } = useLanguage()
 
-    useEffect(() => {
-        document.body.style.overflow = info ? 'hidden' : ''
-        return () => { document.body.style.overflow = '' }
-    }, [info])
+    if (!info) return null
 
     return (
-        <>
-        <div className={`modal-backdrop ${info ? 'open' : ''}`} onClick={close} />
-        <div className={`portfolio-modal ${info ? 'open' : ''}`}>
-            <div onClick={close} className='close-modal ms-auto mx-4'>
-                <p>✕</p>
-            </div>
+        <Dialog className="portfolio-modal" title={t('projects.about')} onClose={close}>
+            <button className="dialog-close" onClick={close} aria-label={t('common.close')}>✕</button>
             <div className='info-content'>
                 <div className="sector-portfolio my-3">
                     <i className="bi bi-code-slash me-2"></i>
@@ -50,11 +43,10 @@ export default function PortfolioModal({ info, close }) {
                 </div>
 
                 <div className="sector-portfolio2 mt-5">{t('modal.more')}</div>
-                <a className='project-link-info my-3' href="https://github.com/gabrielscholze-r/portfolio" target='_blank' rel="noopener noreferrer">
+                <a aria-label='GitHub' className='project-link-info my-3' href="https://github.com/gabrielscholze-r/portfolio" target='_blank' rel="noopener noreferrer">
                     <i className="bi bi-github github-info"></i>
                 </a>
             </div>
-        </div>
-        </>
+        </Dialog>
     )
 }

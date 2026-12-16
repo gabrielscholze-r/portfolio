@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import Home from '../pages/home/Home.jsx'
 import Projects from '../pages/projects/Projects.jsx'
 import { Route, Routes, useLocation } from 'react-router-dom'
@@ -34,6 +34,14 @@ function setHeadTag(selector, tag, attrs) {
 export default function AppRoutes() {
     const { pathname } = useLocation()
     const { lang, t } = useLanguage()
+
+    const previousPath = useRef(pathname)
+    useLayoutEffect(() => {
+        if (previousPath.current === pathname) return
+        previousPath.current = pathname
+        window.scrollTo({ top: 0, behavior: 'instant' })
+        document.querySelector('main').focus({ preventScroll: true })
+    }, [pathname])
 
     // tab title follows the page and the language
     useEffect(() => {

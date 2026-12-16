@@ -1,3 +1,4 @@
+import { email, linkedin } from '../../../util/contact'
 import React from 'react'
 import './Footer.css'
 import { toast } from 'react-toastify/unstyled';
@@ -7,7 +8,7 @@ export default function Footer() {
     const { t } = useLanguage();
 
     function copyMail() {
-        navigator.clipboard.writeText("gabrielscholze24@gmail.com").then(() => {
+        navigator.clipboard.writeText(email).then(() => {
             toast.success(t('footer.emailCopied'), {
                 position: "bottom-right",
                 className: "custom-toast",
@@ -34,7 +35,7 @@ export default function Footer() {
                         className="footer-link"
                         target="_blank"
                         rel="noreferrer"
-                        href="https://www.linkedin.com/in/gabriel-scholze-rosa-28b9ab1b2/"
+                        href={linkedin}
                         title="LinkedIn"
                     >
                         <i className="bi bi-linkedin"></i>

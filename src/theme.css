@@ -44,3 +44,19 @@
 .border-title-color { border-color: var(--titles) !important; }
 .border-text-color { border-color: var(--text-color) !important; }
 .shadow-custom { box-shadow: 0 4px 8px var(--boxshadow) !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root), ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+        animation: reveal-theme 420ms cubic-bezier(.4, 0, .2, 1);
+    }
+}
+
+@keyframes reveal-theme {
+    from { clip-path: circle(0 at var(--theme-origin)); }
+    to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
+}
