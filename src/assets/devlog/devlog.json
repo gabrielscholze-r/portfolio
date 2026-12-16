@@ -1,22 +1,22 @@
 [
   {
     "date": "2026-12-03",
-    "title": "Lumen: Photo Selection and Delivery",
+    "title": "Galerize: Photo Selection and Delivery",
     "isPortfolioChange": false,
     "tags": [
       "Personal Projects"
     ],
     "description": "A platform where photographers upload a shoot and their clients pick favorites and download photos from their phone",
     "paragraphs": [
-      "Hello! Another project just went live: Lumen. After a photoshoot, the client has to choose which photos get edited, and after an event they need an easy way to download everything. With Lumen the photographer uploads the photos, sends a link with a PIN, and the client does the rest from their phone.",
+      "Hello! Another project just went live: Galerize. After a photoshoot, the client has to choose which photos get edited, and after an event they need an easy way to download everything. With Galerize the photographer uploads the photos, sends a link with a PIN, and the client does the rest from their phone.",
       "It works in two modes. In a photoshoot, the client sees watermarked previews, marks their favorites and sends the selection, and the edited photos come back to the same link. In an event, like a birthday or a wedding, the final photos are delivered right away and the client can download one or all of them in a ZIP that is built inside the browser.",
       "It's built with Next.js 16, Supabase and Cloudflare R2, and runs on Vercel. The watermark is applied in the browser before the upload, the originals stay in a private bucket behind temporary links, and the login and the PIN have attempt limits counted in the database. In a live test I fired 30 PIN attempts at the same time and only 5 got through. Its first user is my mom, a photographer, and next up are folders inside galleries and a sales page so other photographers can sign up. You can see it in the sites section!"
     ],
     "pt": {
-      "title": "Lumen: seleção e entrega de fotos",
+      "title": "Galerize: seleção e entrega de fotos",
       "description": "Uma plataforma onde a fotógrafa sobe o ensaio e o cliente escolhe as favoritas e baixa as fotos pelo celular",
       "paragraphs": [
-        "Olá! Mais um projeto acabou de ir ao ar: o Lumen. Depois de um ensaio, o cliente precisa escolher quais fotos vão ser editadas, e depois de um evento ele precisa de um jeito fácil de baixar tudo. Com o Lumen a fotógrafa sobe as fotos, manda um link com um PIN e o cliente faz o resto pelo celular.",
+        "Olá! Mais um projeto acabou de ir ao ar: o Galerize. Depois de um ensaio, o cliente precisa escolher quais fotos vão ser editadas, e depois de um evento ele precisa de um jeito fácil de baixar tudo. Com o Galerize a fotógrafa sobe as fotos, manda um link com um PIN e o cliente faz o resto pelo celular.",
         "Ele funciona de dois jeitos. Num ensaio, o cliente vê as prévias com marca d'água, marca as favoritas e envia a seleção, e as fotos editadas voltam no mesmo link. Num evento, como um aniversário ou um casamento, as fotos finais já são entregues e o cliente baixa uma ou todas num ZIP montado dentro do navegador.",
         "Ele é feito com Next.js 16, Supabase e Cloudflare R2, e roda na Vercel. A marca d'água é aplicada no navegador antes do envio, os originais ficam num bucket privado com links temporários, e o login e o PIN têm limite de tentativas contado no banco. Num teste ao vivo disparei 30 tentativas de PIN ao mesmo tempo e só 5 passaram. A primeira usuária é a minha mãe, que é fotógrafa, e os próximos passos são pastas dentro das galerias e uma página de vendas para outras fotógrafas assinarem. Dá para ver na seção de sites!"
       ]
