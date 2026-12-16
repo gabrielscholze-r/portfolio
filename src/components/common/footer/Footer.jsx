@@ -1,6 +1,6 @@
 import React from 'react'
 import './Footer.css'
-import { toast } from 'react-toastify';
+import { toast } from 'react-toastify/unstyled';
 import { useLanguage } from '../../../context/Language.jsx';
 
 export default function Footer() {

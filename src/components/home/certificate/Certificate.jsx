@@ -10,7 +10,7 @@ export default function Certificate({ title, org, link }) {
                 <h3 className='org rounded'>{org}</h3>
             </div>
             <div className='link d-flex flex-column text-center'>
-                <a href={link} target='_blank' className='certificate-link'>
+                <a href={link} target='_blank' rel="noopener noreferrer" className='certificate-link'>
                     <i className="icon-go bi bi-arrow-right-circle-fill "></i>
                 </a>
             </div>

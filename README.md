@@ -19,10 +19,10 @@
 | Tecnologia | Versão | Finalidade |
 |------------|--------|------------|
 | React | 19.0.0 | Biblioteca principal |
-| React Router | 7.3.0 | Navegação SPA |
+| React Router | 7.18.8 | Navegação SPA |
 | Bootstrap | 5.3.3 | Framework CSS |
-| React Bootstrap | 2.10.9 | Componentes UI |
-| Vite | 6.2.0 | Build tool |
+| Devicon | 2.18.0 | Ícones locais das tecnologias |
+| Vite | 6.4.6 | Build tool |
 
 ### Ambiente de Desenvolvimento
 ```bash
@@ -37,42 +37,38 @@ OS: Qualquer sistema compatível com Node.js
 ```json
 "react": "^19.0.0"            # Biblioteca principal para construção de UI
 "react-dom": "^19.0.0"        # Integração React com DOM
-"react-router-dom": "^7.3.0"  # Sistema de roteamento SPA
+"react-router-dom": "^7.18.8"  # Sistema de roteamento SPA
 "bootstrap": "^5.3.3"         # Framework CSS para layout responsivo
-"react-bootstrap": "^2.10.9"  # Componentes Bootstrap otimizados para React
+"devicon": "2.18.0"           # Ícones locais das tecnologias
 "bootstrap-icons": "^1.11.3"  # Kit de ícones modernos
 "react-toastify": "^11.0.5"   # Sistema de notificações toast animadas
 ```
 
 ## 🚀 Execução Local
 - git clone https://github.com/gabrielscholze-r/portfolio.git
-- npm install
+- npm ci --ignore-scripts
 - npm run dev
 
-## 🌐 Estratégia de Deploy
-**Infraestrutura**
-- Servidor: Digital Ocean Droplet (Ubuntu 22.04)
-- Web Server: Caddy 2.6
+## Publicação e segurança
 
+O [workflow de deploy](.github/workflows/deploy.yml) roda na branch `master`, por push ou acionamento manual. O GitHub Actions instala as versões do lockfile com `npm ci --ignore-scripts`, gera o build com Node.js 24 e envia apenas o conteúdo de `dist/` por rsync e SSH via Tailscale. O arquivo `index.html` vai por último.
 
-## 🌐 Fluxo CI/CD
+O Vite inclui no HTML de produção uma política de segurança de conteúdo (CSP) que permite scripts, estilos e fontes locais. Teste as mudanças com `npm run build` e `npm run preview`. O servidor de desenvolvimento usa recarga automática e não aplica essa política.
 
-1. **Push na branch `master`:**
-   - O fluxo é acionado quando há um push na branch `master` no GitHub.
+### Cabeçalhos no Caddy
 
-2. **Checkout do código:**
-   - A ação começa com o checkout do repositório para garantir que o código mais recente está disponível.
+O deploy da aplicação não altera a configuração do servidor. Para ativar os cabeçalhos, copie [portfolio-headers.caddy](deploy/portfolio-headers.caddy) para `/etc/caddy/portfolio-headers.caddy` no servidor e adicione a linha abaixo dentro do bloco existente de `gabrielscholze.tech`, preservando as rotas e os demais sites.
 
-3. **Configuração de SSH:**
-   - A chave privada SSH é configurada para permitir o acesso seguro ao servidor, e o host é verificado.
+```caddyfile
+import /etc/caddy/portfolio-headers.caddy
+```
 
-4. **Atualização do servidor:**
-   - O código no servidor é atualizado com `git pull`, as dependências são instaladas com `npm install`, e o projeto é reconstruído com `npm run build`.
+Esse trecho bloqueia a inclusão do site em frames e ativa HSTS por um ano apenas para o domínio configurado. Confira se o HTTPS está funcionando antes de habilitá-lo. Para uma instalação com systemd e o Caddyfile em `/etc/caddy`, valide a configuração completa antes de recarregar e confira a resposta pública.
 
-5. **Recarregar o Caddy:**
-   - Se houver alterações na configuração do servidor, o Caddy é recarregado para garantir que as mudanças sejam aplicadas sem downtime.
-
-
+```bash
+sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+curl -fsSI https://gabrielscholze.tech/
+```
 
 # ✨ Destaques Técnicos
 

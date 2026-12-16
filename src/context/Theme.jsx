@@ -1,5 +1,5 @@
 import { createContext, useState, useContext, useEffect } from "react";
-import Cookie from "js-cookie";
+import Cookie from "../util/preferenceCookies.js";
 
 
 const ThemeContext = createContext(undefined);
@@ -37,7 +37,7 @@ export function ThemeProvider({ children }) {
         : (theme === "light" ? "dark" : "light");
 
     setTheme(updatedTheme);
-    Cookie.set("theme", updatedTheme, { expires: 365 });
+    Cookie.set("theme", updatedTheme);
   };
 
 
