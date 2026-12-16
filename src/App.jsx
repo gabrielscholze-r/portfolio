@@ -1,4 +1,4 @@
-import { ToastContainer } from "react-toastify";
+import { ToastContainer } from "react-toastify/unstyled";
 import "./App.css";
 import Footer from "./components/common/footer/Footer";
 import Header from "./components/common/header/Header";

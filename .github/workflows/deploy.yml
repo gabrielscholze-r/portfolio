@@ -33,40 +33,46 @@ env:
   USER: deploy
   DEST: /var/www/react.gabrielscholze.tech/portfolio/dist/
   # O known_hosts guarda a chave pelo IP público; o alias faz o ssh conferir a mesma chave pela tailnet.
-  RSYNC_RSH: ssh -o HostKeyAlias=159.223.111.9 -o ConnectTimeout=20
+  RSYNC_RSH: ssh -o HostKeyAlias=159.223.111.9 -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=20
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Checkout código
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
 
       - name: Instalar Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 24
           cache: npm
 
       - name: Instalar dependências e buildar
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run build
 
       - name: Entrar na rede Tailscale
-        uses: tailscale/github-action@v3
+        uses: tailscale/github-action@6cae46e2d796f265265cfcf628b72a32b4d7cade # v3
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
 
       - name: Configurar SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
+          umask 077
           install -m 700 -d ~/.ssh
-          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
-          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
       # Primeiro tudo menos o index.html; ele vai por último para nunca apontar para arquivo que
       # ainda não chegou.

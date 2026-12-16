@@ -1,0 +1,10 @@
+# Importar dentro do bloco de gabrielscholze.tech.
+# A política de recursos da SPA está no HTML gerado pelo Vite.
+header {
+	Strict-Transport-Security "max-age=31536000"
+	Content-Security-Policy "frame-ancestors 'none'"
+	X-Frame-Options "DENY"
+	X-Content-Type-Options "nosniff"
+	Referrer-Policy "strict-origin-when-cross-origin"
+	Permissions-Policy "camera=(), microphone=(), geolocation=()"
+}

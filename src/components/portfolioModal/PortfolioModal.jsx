@@ -50,7 +50,7 @@ export default function PortfolioModal({ info, close }) {
                 </div>
 
                 <div className="sector-portfolio2 mt-5">{t('modal.more')}</div>
-                <a className='project-link-info my-3' href="https://github.com/gabrielscholze-r/portfolio" target='_blank'>
+                <a className='project-link-info my-3' href="https://github.com/gabrielscholze-r/portfolio" target='_blank' rel="noopener noreferrer">
                     <i className="bi bi-github github-info"></i>
                 </a>
             </div>

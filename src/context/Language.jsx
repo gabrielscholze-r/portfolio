@@ -1,5 +1,5 @@
 import { createContext, useState, useContext, useEffect } from "react";
-import Cookie from "js-cookie";
+import Cookie from "../util/preferenceCookies.js";
 import strings from "../i18n/strings.js";
 
 const LanguageContext = createContext(undefined);
@@ -30,7 +30,7 @@ export function LanguageProvider({ children }) {
   const setLang = (newLang) => {
     if (!SUPPORTED.includes(newLang)) return;
     setLangState(newLang);
-    Cookie.set("lang", newLang, { expires: 365 });
+    Cookie.set("lang", newLang);
   };
 
   const t = (key) => strings[lang][key] ?? strings.en[key] ?? key;

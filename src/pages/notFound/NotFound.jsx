@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom';
-import { Slide, toast } from 'react-toastify';
+import { toast } from 'react-toastify/unstyled';
 import { useLanguage } from '../../context/Language.jsx';
 
 export default function NotFound() {
