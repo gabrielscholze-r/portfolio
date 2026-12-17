@@ -1,16 +1,13 @@
-import React, { useEffect } from "react";
+import Dialog from '../../common/Dialog'
+
 import "./DevlogDetail.css";
 import DevlogTag from "../devlogTag/DevlogTag.jsx";
 import { formatDates } from "../../../util/util.js";
 import { useLanguage } from "../../../context/Language.jsx";
 
 export default function DevlogDetail({ data, open, onClose }) {
-    const { lang } = useLanguage();
-    useEffect(() => {
-        const onKey = (e) => { if (e.key === "Escape") onClose(); };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-    }, [onClose]);
+    const { lang, t } = useLanguage();
+    if (!open) return null
 
     const slug = data.title.toLowerCase().replace(/\s+/g, "-");
 
@@ -33,13 +30,7 @@ export default function DevlogDetail({ data, open, onClose }) {
     const lines = [...headerLines, ...paraLines];
 
     return (
-        <>
-            <div
-                className={`dd-backdrop ${open ? "dd-backdrop--open" : ""}`}
-                onClick={onClose}
-            />
-            <div className={`dd-window ${open ? "dd-window--open" : ""}`}>
-
+        <Dialog title={data.title} className="dd-window" onClose={onClose}>
                 <div className="dd-titlebar">
                     <div className="dd-dots">
                         <span className="dd-dot dd-dot-red" onClick={onClose} />
@@ -49,10 +40,10 @@ export default function DevlogDetail({ data, open, onClose }) {
                     <div className="dd-tabs">
                         <span className="dd-tab-active">
                             <i className="bi bi-markdown" />
-                            {slug}.md
+                            <span className="dd-filename">{slug}.md</span>
                         </span>
                     </div>
-                    <span className="dd-close-x" onClick={onClose}>✕</span>
+                    <button className="dialog-close" aria-label={t('common.close')} onClick={onClose}>✕</button>
                 </div>
 
                 <div className="dd-body">
@@ -94,7 +85,6 @@ export default function DevlogDetail({ data, open, onClose }) {
                         {data.date}
                     </span>
                 </div>
-            </div>
-        </>
+        </Dialog>
     );
 }

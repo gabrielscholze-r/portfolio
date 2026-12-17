@@ -30,7 +30,7 @@
     align-items: center;
     gap: 0.75rem;
     padding: 0.45rem 0.75rem;
-    background-color: var(--border-color);
+    background-color: var(--bar-color);
     border-radius: 7px 7px 0 0;
 }
 
@@ -139,8 +139,9 @@
 .site-chip {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.7rem;
-    color: var(--purple);
-    border: 1px solid var(--border-color);
+    color: var(--ice);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
     border-radius: 4px;
     padding: 0.1rem 0.45rem;
 }
@@ -162,21 +163,19 @@
     background: none;
     text-decoration: none;
     padding: 0.35rem 0.8rem;
-    border: 1px solid rgba(9, 105, 218, 0.3);
+    border: 1px solid var(--action-border);
     border-radius: 5px;
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
 }
-[data-theme="dark"] .site-btn { border-color: rgba(88, 166, 255, 0.3); }
 .site-btn:hover { background: var(--glow); color: var(--primary-color); }
 
 .site-btn--primary {
     background: var(--primary-color);
     border-color: var(--primary-color);
-    color: var(--surface-color);
+    color: var(--on-primary);
 }
-[data-theme="dark"] .site-btn--primary { border-color: var(--primary-color); }
-.site-btn--primary:hover { background: var(--secondary-color); color: #fff; }
+.site-btn--primary:hover { background: var(--secondary-color); color: var(--on-primary); }
 
 @media (max-width: 900px) {
     .site-card {

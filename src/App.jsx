@@ -12,15 +12,11 @@ function App() {
     <div className="App">
       <Background />
       <div className="content-wrapper">
-        <header className="fixed-top">
-          <Header />
-        </header>
-        <main className="pt-5 mt-5">
+        <Header />
+        <main tabIndex={-1}>
           <AppRoutes />
         </main>
-        <footer>
-          <Footer />
-        </footer>
+        <Footer />
         <ToastContainer />
       </div>
     </div>

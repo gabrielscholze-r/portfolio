@@ -1,28 +1,6 @@
-.certs-section {
-    padding: 2.5rem 3rem 4rem;
-    max-width: 1000px;
-    margin: 0 auto;
-    width: 100%;
-}
-
-.certs-section .section-cmd-header {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.9rem;
-    color: var(--muted-color);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 0.75rem;
-}
-
-.certs-section .section-cmd-header .dollar   { color: var(--green);      font-weight: bold; }
-.certs-section .section-cmd-header .cmd-text { color: var(--text-color); }
-
 .certs-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
     gap: 0.6rem;
 }
 
@@ -64,9 +42,7 @@
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--text-color);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
 }
 
 .cert-org {
@@ -83,12 +59,3 @@
 }
 
 .cert-card:hover .cert-arrow { color: var(--primary-color); }
-
-@media (max-width: 800px) {
-    .certs-section { padding: 2rem 1.5rem 3rem; }
-    .certs-grid { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 480px) {
-    .certs-grid { grid-template-columns: 1fr; }
-}

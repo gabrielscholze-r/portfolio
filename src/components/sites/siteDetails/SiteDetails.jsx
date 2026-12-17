@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react'
+import Dialog, { Lightbox } from '../../common/Dialog'
+import { useState } from 'react'
 import { siteImageMapper } from '../../../util/util'
 import { useLanguage } from '../../../context/Language.jsx'
 import '../../projects/projectDetails/ProjectDetails.css'
@@ -39,12 +40,7 @@ export default function SiteDetails({ data, domain, modal, onClose }) {
     const before = data.images.before && siteImageMapper(data.images.before)
     const views = ['desktop', 'mobile', ...(before ? ['compare'] : [])]
 
-    useEffect(() => {
-        if (!modal) return
-        const onKey = (e) => { if (e.key === 'Escape') { if (lightbox) setLightbox(null); else onClose(); } }
-        window.addEventListener('keydown', onKey)
-        return () => window.removeEventListener('keydown', onKey)
-    }, [modal, lightbox, onClose])
+    if (!modal) return null
 
     // the story reads better in short paragraphs: up to 3 sentences each
     const sentences = data.advancedDescription
@@ -54,13 +50,7 @@ export default function SiteDetails({ data, domain, modal, onClose }) {
     for (let i = 0; i < sentences.length; i += 3) paragraphs.push(sentences.slice(i, i + 3).join(' '))
 
     return (
-        <>
-            <div
-                className={`pd-backdrop ${modal ? 'pd-backdrop--open' : ''}`}
-                onClick={onClose}
-            />
-            <div className={`pd-window sd-window ${modal ? 'pd-window--open' : ''}`}>
-
+        <Dialog title={data.title} className="pd-window sd-window" onClose={onClose}>
                 <div className="pd-titlebar">
                     <div className="ide-dots">
                         <span className="idot idot-red" onClick={onClose} style={{ cursor: 'pointer' }} />
@@ -73,7 +63,7 @@ export default function SiteDetails({ data, domain, modal, onClose }) {
                             <span className="sd-tab-domain">{domain}</span>
                         </span>
                     </div>
-                    <span className="pd-close-x" onClick={onClose}>✕</span>
+                    <button className="dialog-close" aria-label={t('common.close')} onClick={onClose}>✕</button>
                 </div>
 
                 <div className="pd-body">
@@ -106,12 +96,11 @@ export default function SiteDetails({ data, domain, modal, onClose }) {
                     </div>
 
                     <div className="pd-preview-panel sd-preview-panel">
-                        <div className="sd-views" role="tablist">
+                        <div className="sd-views" role="group" aria-label={t("projects.preview")}>
                             {views.map(v => (
                                 <button
                                     key={v}
-                                    role="tab"
-                                    aria-selected={view === v}
+                                    aria-pressed={view === v}
                                     className={`sd-view-btn${view === v ? ' sd-view-btn--active' : ''}`}
                                     onClick={() => setView(v)}
                                 >
@@ -122,12 +111,12 @@ export default function SiteDetails({ data, domain, modal, onClose }) {
 
                         {view === 'desktop' && (
                             <>
-                                <div className="pd-img-wrap" onClick={() => setLightbox(gallery[shot])} title={t("projects.expand")}>
+                                <button className="pd-img-wrap" onClick={() => setLightbox(gallery[shot])} aria-label={t("projects.expand")}>
                                     <img src={gallery[shot]} alt={`${data.title} ${t("sites.desktopAlt")} ${shot + 1}`} className="pd-img" />
-                                    <div className="pd-img-overlay">
+                                    <span className="pd-img-overlay">
                                         <i className="bi bi-arrows-fullscreen" />
-                                    </div>
-                                </div>
+                                    </span>
+                                </button>
                                 <div className="sd-thumbs">
                                     {gallery.map((img, i) => (
                                         <button
@@ -145,9 +134,9 @@ export default function SiteDetails({ data, domain, modal, onClose }) {
 
                         {view === 'mobile' && (
                             <div className="sd-phone-wrap">
-                                <div className="sd-phone" onClick={() => setLightbox(mobile)} title={t("projects.expand")}>
+                                <button className="sd-phone" onClick={() => setLightbox(mobile)} aria-label={t("projects.expand")}>
                                     <img src={mobile} alt={`${data.title} ${t("sites.mobileAlt")}`} />
-                                </div>
+                                </button>
                             </div>
                         )}
 
@@ -178,13 +167,9 @@ export default function SiteDetails({ data, domain, modal, onClose }) {
                     </span>
                     <span className="pd-status-item">{data.niche} · {data.year}</span>
                 </div>
-            </div>
-            {lightbox && (
-                <div className="pd-lightbox" onClick={() => setLightbox(null)}>
-                    <img src={lightbox} alt={data.title} className="pd-lightbox-img" onClick={e => e.stopPropagation()} />
-                    <span className="pd-lightbox-close" onClick={() => setLightbox(null)}>✕</span>
-                </div>
-            )}
-        </>
+                {lightbox && (
+                    <Lightbox title={data.title} image={lightbox} onClose={() => setLightbox(null)} />
+                )}
+        </Dialog>
     )
 }

@@ -1,3 +1,4 @@
+import Pagination from "../../components/common/Pagination";
 import React, { useState } from "react";
 import data from "../../assets/devlog/devlog.json";
 import './Devlog.css'
@@ -16,7 +17,6 @@ const ITEMS_PER_PAGE = 5;
 
 export default function Devlog() {
     const { t } = useLanguage();
-    const [anyOpen, setAny] = useState(false);
     const [filter, setFilter] = useState("");
     const [page, setPage] = useState(0);
 
@@ -40,33 +40,7 @@ export default function Devlog() {
                 <div className="devlog-title-row">
                     <span className="devlog-icon"><i className="bi bi-journal-code"></i></span>
                     <h1 className="devlog-title">devlog</h1>
-                    {totalPages > 1 && (
-                        <div className="carousel-nav">
-                            <button
-                                className="carousel-btn"
-                                onClick={() => setPage(p => p - 1)}
-                                disabled={page === 0}
-                            >
-                                <i className="bi bi-chevron-left"></i>
-                            </button>
-                            <span className="carousel-dots">
-                                {Array.from({ length: totalPages }).map((_, i) => (
-                                    <button
-                                        key={i}
-                                        className={`carousel-dot${i === page ? " carousel-dot--active" : ""}`}
-                                        onClick={() => setPage(i)}
-                                    />
-                                ))}
-                            </span>
-                            <button
-                                className="carousel-btn"
-                                onClick={() => setPage(p => p + 1)}
-                                disabled={page === totalPages - 1}
-                            >
-                                <i className="bi bi-chevron-right"></i>
-                            </button>
-                        </div>
-                    )}
+                    <Pagination page={page} pages={totalPages} onChange={setPage} />
                 </div>
                 <p className="devlog-subtitle">{t("devlog.subtitle")}</p>
             </div>
@@ -86,6 +60,7 @@ export default function Devlog() {
                         <button
                             key={opt.value}
                             className={`filter-tab${filter === opt.value ? " active" : ""}`}
+                            aria-pressed={filter === opt.value}
                             onClick={() => handleFilter(opt.value)}
                         >
                             {t(opt.label)}
@@ -99,8 +74,6 @@ export default function Devlog() {
                     <DevlogItem
                         key={page * ITEMS_PER_PAGE + i}
                         data={v}
-                        anyOpen={anyOpen}
-                        setAny={setAny}
                         isLast={i === visibleData.length - 1}
                     />
                 ))}

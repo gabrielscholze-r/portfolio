@@ -1,4 +1,5 @@
 .commit-row {
+    position: relative;
     display: flex;
     gap: 0;
     cursor: pointer;
@@ -6,7 +7,7 @@
 }
 
 .commit-row:hover .commit-content {
-    background-color: rgba(128, 128, 128, 0.06);
+    background-color: var(--bar-color);
     border-color: var(--primary-color);
 }
 
@@ -24,26 +25,24 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--purple);
+    background: var(--ice);
     border: 2px solid var(--background-color);
     flex-shrink: 0;
     z-index: 1;
-    box-shadow: 0 0 6px rgba(130, 80, 223, 0.4);
+    box-shadow: 0 0 6px var(--action-border);
 }
-[data-theme="dark"] .commit-dot { box-shadow: 0 0 6px rgba(188, 140, 255, 0.4); }
 
 .commit-dot--portfolio {
     background: var(--primary-color);
-    box-shadow: 0 0 6px rgba(9, 105, 218, 0.4);
+    box-shadow: 0 0 6px var(--action-border);
 }
-[data-theme="dark"] .commit-dot--portfolio { box-shadow: 0 0 6px rgba(88, 166, 255, 0.4); }
 
 .commit-portfolio-badge {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.68rem;
     color: var(--primary-color);
     background: var(--glow);
-    border: 1px solid rgba(9, 105, 218, 0.25);
+    border: 1px solid var(--action-border);
     border-radius: 4px;
     padding: 0.1rem 0.4rem;
     display: flex;
@@ -51,7 +50,6 @@
     gap: 0.25rem;
     white-space: nowrap;
 }
-[data-theme="dark"] .commit-portfolio-badge { border-color: rgba(88, 166, 255, 0.25); }
 
 .commit-line {
     width: 2px;
@@ -84,19 +82,13 @@
 .commit-meta-bottom { display: contents; }
 
 .commit-hash {
-    font-family: 'JetBrains Mono', monospace;
     font-size: 0.78rem;
-    color: var(--orange);
-    background: rgba(188, 76, 0, 0.1);
-    border: 1px solid rgba(188, 76, 0, 0.2);
-    border-radius: 3px;
+    color: var(--ice);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    border-radius: 4px;
     padding: 0.1rem 0.4rem;
     flex-shrink: 0;
-}
-[data-theme="dark"] .commit-hash {
-    color: var(--orange);
-    background: rgba(255, 166, 87, 0.1);
-    border-color: rgba(255, 166, 87, 0.2);
 }
 
 .commit-title-text {
@@ -127,17 +119,19 @@
 }
 
 .commit-expand {
+    background: transparent;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     color: var(--primary-color);
-    opacity: 0;
-    transition: opacity 0.15s;
+    border: 0;
+    padding: 0;
+
     display: flex;
     align-items: center;
     gap: 0.25rem;
 }
 
-.commit-row:hover .commit-expand { opacity: 1; }
+.commit-row:hover .commit-expand { text-decoration: underline; }
 
 @media (max-width: 800px) {
     .commit-meta { gap: 0.25rem; flex-direction: column; align-items: flex-start; }
@@ -156,4 +150,8 @@
     }
     .commit-title-text { font-size: 0.82rem; white-space: normal; }
     .commit-date { margin-left: 0; }
+}
+
+@media (max-width: 480px) {
+    .commit-title-text { overflow-wrap: anywhere; }
 }

@@ -1,32 +1,28 @@
-import React, { useState } from 'react'
+import { useLanguage } from '../../../context/Language'
 import './SkillIcon.css'
-import Tooltip from '../tooltip/Tooltip'
 
-export default function SkillBar({ icon, title, list, exp }) {
-    const [hover, setHover] = useState(false)
-
+export default function SkillIcon({ icon, title, context, description, link }) {
+    const { lang } = useLanguage()
     return (
-        <div
-            className="skill-row"
-            onMouseEnter={() => setHover(true)}
-            onMouseLeave={() => setHover(false)}
-        >
-            <div className="skill-icon-wrap">
-                <i className={`${icon} skill-devicon`}></i>
-            </div>
-            <div className="skill-info">
-                <div className="skill-header">
+        <details className="skill-details" name="skill">
+            <summary className="skill-row">
+                <span className="skill-icon-wrap">
+                    <i className={`${icon} skill-devicon`} aria-hidden="true" />
+                </span>
+                <span className="skill-info">
                     <span className="skill-name">{title}</span>
-                    <span className="skill-pct">{exp}%</span>
-                </div>
-                <div className="skill-bar-track">
-                    <div
-                        className="skill-bar-fill"
-                        style={{ width: `${exp}%` }}
-                    ></div>
-                </div>
+                    <span className="skill-context">{context}</span>
+                </span>
+                <i className="bi bi-chevron-down" aria-hidden="true" />
+            </summary>
+            <div className="skill-example">
+                <p>{description}</p>
+                {link && (
+                    <a href={link} target="_blank" rel="noreferrer">
+                        {lang === 'pt' ? 'Ver no GitHub' : 'View on GitHub'} <i className="bi bi-arrow-up-right" />
+                    </a>
+                )}
             </div>
-            <Tooltip hover={hover} title={title} list={list} exp={exp} />
-        </div>
+        </details>
     )
 }

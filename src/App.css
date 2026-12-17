@@ -72,3 +72,31 @@ footer { flex-shrink: 0; }
   font-family: 'Oswald Bold';
   src: url('./assets/fonts/Oswald-Bold.ttf') format('truetype');
 }
+
+main { padding-top: 4.75rem; }
+main:focus { outline: none; }
+html { scroll-padding-top: 4rem; }
+
+:where(a, button, summary, input):focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  main { padding-top: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .App *, .App *::before, .App *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.ide-open-btn::after, .commit-expand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}

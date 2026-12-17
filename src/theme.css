@@ -1,33 +1,38 @@
 :root {
-    --primary-color: #0969da;
-    --secondary-color: #0550ae;
-    --background-color: #f6f8fa;
+    --primary-color: #00765e;
+    --secondary-color: #005a49;
+    --on-primary: #ffffff;
+    --background-color: #eff7f7;
     --surface-color: #ffffff;
-    --border-color: #d0d7de;
-    --text-color: #1f2328;
-    --titles: #0969da;
-    --muted-color: #57606a;
-    --green: #1a7f37;
-    --purple: #8250df;
-    --orange: #bc4c00;
-    --boxshadow: rgba(140, 149, 159, 0.2);
-    --glow: rgba(9, 105, 218, 0.12);
+    --bar-color: #dceceb;
+    --border-color: #c6dadb;
+    --text-color: #102c38;
+    --muted-color: #476171;
+    --ice: #175c9b;
+    --orange: #994609;
+    --boxshadow: rgb(15 62 69 / 12%);
+
+    --green: var(--primary-color);
+    --titles: var(--primary-color);
+    --glow: color-mix(in srgb, var(--primary-color) 10%, transparent);
+    --action-border: color-mix(in srgb, var(--primary-color) 38%, transparent);
+    --tag-bg: color-mix(in srgb, var(--ice) 8%, transparent);
+    --tag-border: color-mix(in srgb, var(--ice) 26%, transparent);
 }
 
 [data-theme="dark"] {
-    --primary-color: #58a6ff;
-    --secondary-color: #1f6feb;
-    --background-color: #0d1117;
-    --surface-color: #161b22;
-    --border-color: #30363d;
-    --text-color: #e6edf3;
-    --titles: #58a6ff;
-    --muted-color: #8b949e;
-    --green: #3fb950;
-    --purple: #bc8cff;
-    --orange: #ffa657;
-    --boxshadow: rgba(0, 0, 0, 0.5);
-    --glow: rgba(88, 166, 255, 0.12);
+    --primary-color: #55e6b2;
+    --secondary-color: #86f3cb;
+    --on-primary: #06251d;
+    --background-color: #07141e;
+    --surface-color: #0e202d;
+    --bar-color: #172f40;
+    --border-color: #284252;
+    --text-color: #f2f8fc;
+    --muted-color: #aec5d2;
+    --ice: #91caff;
+    --orange: #ffc58b;
+    --boxshadow: rgb(0 0 0 / 35%);
 }
 
 .bg-background-color { background-color: var(--background-color) !important; }
@@ -44,3 +49,19 @@
 .border-title-color { border-color: var(--titles) !important; }
 .border-text-color { border-color: var(--text-color) !important; }
 .shadow-custom { box-shadow: 0 4px 8px var(--boxshadow) !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root), ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+        animation: reveal-theme 420ms cubic-bezier(.4, 0, .2, 1);
+    }
+}
+
+@keyframes reveal-theme {
+    from { clip-path: circle(0 at var(--theme-origin)); }
+    to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
+}

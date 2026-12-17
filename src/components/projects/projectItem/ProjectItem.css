@@ -1,4 +1,5 @@
 .ide-card {
+    position: relative;
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
     border-radius: 8px;
@@ -9,10 +10,21 @@
     flex-direction: column;
 }
 
-.ide-card:hover {
+.ide-card:hover, .ide-card:focus-within {
     border-color: var(--primary-color);
     box-shadow: 0 4px 20px var(--glow);
     transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ide-card { animation: project-in 260ms ease-out backwards; }
+    .ide-card:nth-child(2) { animation-delay: 40ms; }
+    .ide-card:nth-child(3) { animation-delay: 80ms; }
+    .ide-card:nth-child(n+4) { animation-delay: 120ms; }
+}
+
+@keyframes project-in {
+    from { opacity: 0.55; translate: 0 8px; }
 }
 
 .ide-tab-bar {
@@ -20,7 +32,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 0.75rem;
-    background-color: var(--border-color);
+    background-color: var(--bar-color);
     border-bottom: 1px solid var(--border-color);
 }
 
@@ -54,7 +66,7 @@
     font-size: 0.72rem;
     white-space: nowrap;
     flex-shrink: 0;
-    color: var(--muted-color);
+    color: var(--text-color);
 }
 
 .lang-dot {
@@ -82,7 +94,7 @@
     line-height: 1.5;
 }
 
-.comment-line { display: flex; flex-wrap: wrap; }
+.comment-line { display: flex; gap: 0.5rem; }
 
 .comment-sym {
     color: var(--muted-color);
@@ -96,11 +108,14 @@
 }
 
 .ide-preview-wrap {
+    margin-top: auto;
     position: relative;
     border-radius: 4px;
     overflow: hidden;
     border: 1px solid var(--border-color);
 }
+
+.ide-preview-wrap .ide-img-skeleton { position: absolute; inset: 0; }
 
 .ide-img-skeleton {
     width: 100%;
@@ -133,10 +148,10 @@
 .ide-footer {
     display: flex;
     justify-content: flex-end;
-    margin-top: auto;
 }
 
 .ide-open-btn {
+    background: transparent;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.78rem;
     color: var(--primary-color);
@@ -145,10 +160,9 @@
     gap: 0.25rem;
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
-    border: 1px solid rgba(9, 105, 218, 0.3);
+    border: 1px solid var(--action-border);
     transition: background-color 0.15s;
 }
-[data-theme="dark"] .ide-open-btn { border-color: rgba(88, 166, 255, 0.3); }
 .ide-card:hover .ide-open-btn {
     background-color: var(--glow);
 }

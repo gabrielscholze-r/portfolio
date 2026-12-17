@@ -1,4 +1,4 @@
-import React from 'react'
+import { email, linkedin } from '../../../util/contact'
 import './Footer.css'
 import { toast } from 'react-toastify/unstyled';
 import { useLanguage } from '../../../context/Language.jsx';
@@ -6,8 +6,9 @@ import { useLanguage } from '../../../context/Language.jsx';
 export default function Footer() {
     const { t } = useLanguage();
 
-    function copyMail() {
-        navigator.clipboard.writeText("gabrielscholze24@gmail.com").then(() => {
+    async function copyMail() {
+        try {
+            await navigator.clipboard.writeText(email);
             toast.success(t('footer.emailCopied'), {
                 position: "bottom-right",
                 className: "custom-toast",
@@ -17,7 +18,9 @@ export default function Footer() {
                 pauseOnHover: false,
                 draggable: false,
             });
-        });
+        } catch {
+            toast.info(email, { className: "custom-toast", autoClose: false });
+        }
     }
 
     return (
@@ -34,17 +37,20 @@ export default function Footer() {
                         className="footer-link"
                         target="_blank"
                         rel="noreferrer"
-                        href="https://www.linkedin.com/in/gabriel-scholze-rosa-28b9ab1b2/"
+                        href={linkedin}
                         title="LinkedIn"
                     >
-                        <i className="bi bi-linkedin"></i>
+                        <i className="bi bi-linkedin"></i> LinkedIn
+                    </a>
+                    <a className="footer-link" href="https://github.com/gabrielscholze-r" target="_blank" rel="noreferrer">
+                        <i className="bi bi-github"></i> GitHub
                     </a>
                     <button
                         className="footer-link footer-link-btn"
                         onClick={copyMail}
                         title={t("footer.copyEmail")}
                     >
-                        <i className="bi bi-envelope-fill"></i>
+                        <i className="bi bi-envelope-fill"></i> {t("footer.copyEmail")}
                     </button>
                     <a
                         href="/assets/Cv.pdf"

@@ -1,4 +1,5 @@
-import { createContext, useState, useContext, useEffect } from "react";
+import { createContext, useState, useContext, useEffect, useLayoutEffect } from "react";
+import { flushSync } from "react-dom";
 import Cookie from "../util/preferenceCookies.js";
 
 
@@ -16,7 +17,7 @@ function detectTheme() {
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(detectTheme);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
@@ -36,11 +37,23 @@ export function ThemeProvider({ children }) {
         ? newTheme
         : (theme === "light" ? "dark" : "light");
 
-    setTheme(updatedTheme);
     Cookie.set("theme", updatedTheme);
+
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTheme(updatedTheme);
+      return;
+    }
+
+    const source = newTheme?.currentTarget?.parentElement ?? document.activeElement;
+    const rect = source.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const root = document.documentElement;
+    root.style.setProperty("--theme-origin", `${x}px ${y}px`);
+    root.style.setProperty("--theme-radius", `${radius}px`);
+    document.startViewTransition(() => flushSync(() => setTheme(updatedTheme)));
   };
-
-
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

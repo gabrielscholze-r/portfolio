@@ -51,10 +51,10 @@
         }
     },
     {
-        "slug": "lumen",
-        "title": "Lumen",
+        "slug": "galerize",
+        "title": "Galerize",
         "niche": "Photo selection & delivery platform",
-        "url": "https://lumen-amber-nine.vercel.app/painel",
+        "url": "https://galerize.com.br",
         "github": "",
         "year": 2026,
         "stack": [
@@ -67,7 +67,7 @@
             "Vercel"
         ],
         "initialDescription": "A platform where photographers send a shoot to their clients, who pick their favorites and download the photos from their phone with a link and a PIN.",
-        "advancedDescription": "Lumen covers the step between the shoot and the final delivery: sending previews, collecting the client's picks and handing over the files. The photographer creates a gallery, uploads the photos and shares a link with a 4-digit PIN. In a photoshoot, the client sees watermarked previews, marks the favorites included in the package and sends the selection, and the edited photos are matched back by file name. In an event, the final photos are delivered right away, and the client can still pick the ones that go in the album. The type of job (photoshoot, birthday, wedding, christening) fills in the defaults, so a new gallery only needs a name and the client.",
+        "advancedDescription": "Galerize covers the step between the shoot and the final delivery: sending previews, collecting the client's picks and handing over the files. The photographer creates a gallery, uploads the photos and shares a link with a 4-digit PIN. In a photoshoot, the client sees watermarked previews, marks the favorites included in the package and sends the selection, and the edited photos are matched back by file name. In an event, the final photos are delivered right away, and the client can still pick the ones that go in the album. The type of job (photoshoot, birthday, wedding, christening) fills in the defaults, so a new gallery only needs a name and the client. The dashboard screenshots show the platform before the name change.",
         "highlights": [
             "Watermarked previews generated in the browser before the upload, as 1200px WebP of about 180 KB each",
             "Previews in a public R2 bucket under random names; originals in a private bucket, served through temporary signed links",
@@ -77,20 +77,20 @@
             "75 unit tests with Vitest and an uptime monitor that hits a route that really queries the database"
         ],
         "images": {
-            "cover": "lumen-client",
-            "mobile": "lumen-mobile",
+            "cover": "galerize-client",
+            "mobile": "galerize-mobile",
             "gallery": [
-                "lumen-client",
-                "lumen-client-grid",
-                "lumen-gallery",
-                "lumen-panel",
-                "lumen-new"
+                "galerize-client",
+                "galerize-client-grid",
+                "galerize-gallery",
+                "galerize-panel",
+                "galerize-new"
             ]
         },
         "pt": {
             "niche": "Plataforma de seleção e entrega de fotos",
             "initialDescription": "Uma plataforma onde a fotógrafa manda o ensaio para o cliente, que escolhe as favoritas e baixa as fotos pelo celular com um link e um PIN.",
-            "advancedDescription": "O Lumen cuida da etapa entre o ensaio e a entrega final: mandar as prévias, receber a escolha do cliente e entregar os arquivos. A fotógrafa cria uma galeria, sobe as fotos e compartilha um link com um PIN de 4 dígitos. Num ensaio, o cliente vê as prévias com marca d'água, marca as favoritas do pacote e envia a seleção, e as fotos editadas são casadas de volta pelo nome do arquivo. Num evento, as fotos finais já são entregues, e o cliente ainda pode escolher as que vão para o álbum. O tipo de trabalho (ensaio, aniversário, casamento, batizado) preenche os padrões, então uma galeria nova só precisa de um nome e do cliente.",
+            "advancedDescription": "O Galerize cuida da etapa entre o ensaio e a entrega final: mandar as prévias, receber a escolha do cliente e entregar os arquivos. A fotógrafa cria uma galeria, sobe as fotos e compartilha um link com um PIN de 4 dígitos. Num ensaio, o cliente vê as prévias com marca d'água, marca as favoritas do pacote e envia a seleção, e as fotos editadas são casadas de volta pelo nome do arquivo. Num evento, as fotos finais já são entregues, e o cliente ainda pode escolher as que vão para o álbum. O tipo de trabalho (ensaio, aniversário, casamento, batizado) preenche os padrões, então uma galeria nova só precisa de um nome e do cliente. As capturas do painel mostram a plataforma antes da mudança de nome.",
             "highlights": [
                 "Prévias com marca d'água geradas no navegador antes do envio, em WebP de 1200px com cerca de 180 KB cada",
                 "Prévias num bucket público do R2 com nomes aleatórios; originais num bucket privado, entregues por links temporários assinados",

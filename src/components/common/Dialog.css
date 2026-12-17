@@ -1,0 +1,62 @@
+html:has(.dialog-layer[open]) { overflow: hidden; }
+
+.dialog-layer {
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100dvh;
+    padding: 0;
+    border: none;
+    color: var(--text-color);
+    background: transparent;
+}
+
+.dialog-layer[open] {
+    display: grid;
+    place-items: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dialog-layer[open] > :not(.image-viewer), .image-viewer img {
+        animation: dialog-in 230ms cubic-bezier(.22, 1, .36, 1);
+    }
+    .dialog-layer[open]::backdrop { animation: dim-page 180ms ease-out; }
+}
+
+@keyframes dialog-in {
+    from { opacity: 0; transform: translateY(10px) scale(.965); }
+}
+
+@keyframes dim-page { from { opacity: 0; } }
+
+.dialog-layer::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.dialog-close {
+    flex: none;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    width: 40px;
+    height: 40px;
+    color: var(--text-color);
+}
+
+.dialog-close:hover { background: var(--glow); }
+
+.image-viewer img {
+    max-width: 94vw;
+    max-height: 85dvh;
+    border-radius: 8px;
+}
+
+.image-viewer .dialog-close {
+    position: fixed;
+    top: 0.75rem;
+    right: 1rem;
+    background: var(--surface-color);
+    color: var(--text-color);
+}

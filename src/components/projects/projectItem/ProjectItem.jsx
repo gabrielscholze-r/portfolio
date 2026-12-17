@@ -17,7 +17,7 @@ const langMap = {
     "WellFit":           { lang: "React Native", color: "#61dafb" },
 }
 
-export default function ProjectItem({ data: original, index, anyOpen, setAny }) {
+export default function ProjectItem({ data: original, index }) {
     const { lang, t } = useLanguage()
     const data = localize(original, lang)
     const [modal, setModal] = useState(false)
@@ -26,14 +26,9 @@ export default function ProjectItem({ data: original, index, anyOpen, setAny }) 
     const meta = langMap[data.title] || { lang: "Code", color: "#8b949e" }
     const eager = index < 3
 
-    const handleOpen = () => {
-        if (!anyOpen) { setModal(true); setAny(true); }
-    }
-    const handleClose = () => { setModal(false); setAny(false); }
-
     return (
         <>
-            <div className="ide-card" onClick={handleOpen}>
+            <div className="ide-card">
                 <div className="ide-tab-bar">
                     <div className="ide-dots">
                         <span className="idot idot-red"></span>
@@ -68,13 +63,13 @@ export default function ProjectItem({ data: original, index, anyOpen, setAny }) 
                         />
                     </div>
                     <div className="ide-footer">
-                        <span className="ide-open-btn">
+                        <button onClick={() => setModal(true)} aria-haspopup="dialog" aria-label={`${t("projects.open")} · ${data.title}`} className="ide-open-btn">
                             <i className="bi bi-play-fill"></i> {t("projects.open")}
-                        </span>
+                        </button>
                     </div>
                 </div>
             </div>
-            <ProjectDetails data={data} image={image} onClose={handleClose} modal={modal} meta={meta} />
+            <ProjectDetails data={data} image={image} onClose={() => setModal(false)} modal={modal} meta={meta} />
         </>
     )
 }

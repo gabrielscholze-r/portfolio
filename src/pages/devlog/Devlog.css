@@ -18,61 +18,9 @@
     margin-bottom: 0.3rem;
 }
 
-.carousel-nav {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-left: auto;
-}
-
-.carousel-btn {
-    background: none;
-    border: 1px solid var(--border-color);
-    color: var(--muted-color);
-    border-radius: 6px;
-    padding: 0.3rem 0.7rem;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: border-color 0.15s, color 0.15s;
-    display: flex;
-    align-items: center;
-}
-.carousel-btn:hover:not(:disabled) {
-    border-color: var(--purple);
-    color: var(--purple);
-}
-.carousel-btn:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-}
-
-.carousel-dots {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-}
-
-.carousel-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: none;
-    background: var(--border-color);
-    cursor: pointer;
-    padding: 0;
-    transition: background 0.15s, transform 0.15s;
-}
-.carousel-dot--active {
-    background: var(--purple);
-    transform: scale(1.3);
-}
-.carousel-dot:hover:not(.carousel-dot--active) {
-    background: var(--muted-color);
-}
-
 .devlog-icon {
     font-size: 1.4rem;
-    color: var(--purple);
+    color: var(--primary-color);
 }
 
 .devlog-title {
@@ -102,7 +50,7 @@
 }
 .git-log-cmd .dollar       { color: var(--green);      font-weight: bold; }
 .git-log-cmd .git-cmd-text { color: var(--text-color); }
-.git-log-cmd .git-branch-filter { color: var(--purple); }
+.git-log-cmd .git-branch-filter { color: var(--ice); }
 
 .devlog-filter-row {
     display: flex;
@@ -140,13 +88,10 @@
 .filter-tab:hover { border-color: var(--primary-color); color: var(--text-color); }
 
 .filter-tab.active {
-    border-color: var(--purple);
-    color: var(--purple);
-    background-color: rgba(130, 80, 223, 0.1);
-}
-[data-theme="dark"] .filter-tab.active {
-    color: var(--purple);
-    background-color: rgba(188, 140, 255, 0.1);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background-color: var(--glow);
+    font-weight: bold;
 }
 
 .devlog-list { display: flex; flex-direction: column; }

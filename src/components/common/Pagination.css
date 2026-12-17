@@ -1,0 +1,43 @@
+.carousel-nav {
+    display: flex;
+    margin-left: auto;
+    align-items: center;
+}
+
+.carousel-btn, .carousel-dot {
+    display: grid;
+    place-items: center;
+    background: none;
+    padding: 0;
+    color: var(--muted-color);
+    height: 38px;
+    border-radius: 6px;
+}
+
+.carousel-btn {
+    width: 38px;
+    border: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+.carousel-btn:hover:not(:disabled) {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.carousel-btn:disabled { opacity: 0.35; }
+.carousel-dot { width: 24px; border: none; }
+.carousel-dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-color);
+    transition: background 0.15s, transform 0.15s;
+}
+
+.carousel-dot:hover::before { background: var(--muted-color); }
+.carousel-dot[aria-current]::before {
+    background: var(--primary-color);
+    transform: scale(1.3);
+}
